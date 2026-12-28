@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a server safer · Drydock</title>
+<meta name="description" content="Key-only sign-in, a firewall, blocking of failed sign-ins and automatic updates, without the risk of locking yourself out.">
+<meta property="og:title" content="Make a server safer · Drydock">
+<meta property="og:description" content="Key-only sign-in, a firewall, blocking of failed sign-ins and automatic updates, without the risk of locking yourself out.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17212b">
+<link rel="icon" href="../assets/drydock.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{const t=localStorage.getItem('drydock.theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs" data-root="../">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><img src="../assets/drydock.svg" width="34" height="34" alt="">Drydock</a>
+<nav aria-label="Main" id="nav"><a href="../docs/index.html" aria-current="page">Documentation</a><a href="../docs/architecture.html">Architecture</a><a href="../docs/stacks.html">Tested stacks</a><a href="../docs/roadmap.html">Roadmap</a></nav>
+<div class="tools">
+<button type="button" id="search-open" class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></g></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" id="theme" class="icon" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg></button>
+<a class="github" href="https://github.com/Dibae101/drydock"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span>GitHub</span></a>
+<button type="button" id="menu" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<div class="docs-in">
+<aside class="side"><details open><summary>All pages</summary><nav aria-label="Documentation pages"><h2>Start here</h2><ul><li><a href="index.html">What is Drydock?</a></li><li><a href="install.html">Install</a></li><li><a href="quickstart.html">First release</a></li><li><a href="concepts.html">Words and ideas</a></li><li><a href="architecture.html">Architecture</a></li></ul><h2>Deploy</h2><ul><li><a href="chat.html">Scripts from chat</a></li><li><a href="server.html">To a Linux server</a></li><li><a href="aws.html">To AWS</a></li><li><a href="clouds.html">To Google Cloud or Azure</a></li><li><a href="push.html">Release on push</a></li><li><a href="installers.html">Desktop apps</a></li></ul><h2>Run</h2><ul><li><a href="running.html">Status and alerts</a></li><li><a href="backups.html">Backups</a></li><li><a href="safety.html" aria-current="page">Server safety</a></li><li><a href="existing.html">Existing apps</a></li></ul><h2>Trust</h2><ul><li><a href="security.html">Secrets and models</a></li><li><a href="stacks.html">Tested stacks</a></li><li><a href="limits.html">Limits and help</a></li></ul><h2>Project</h2><ul><li><a href="roadmap.html">Roadmap</a></li><li><a href="contributing.html">Work on Drydock</a></li></ul></nav></details></aside>
+<main id="main"><article><p class="where">Run</p><h1>Make a server safer</h1><p class="lead">Key-only sign-in, a firewall, blocking of failed sign-ins and automatic updates, without the risk of locking yourself out.</p>
+<p>Type &quot;is my server secure?&quot; or choose <strong>Server safety</strong> on the Status page. Drydock reads the settings and changes nothing. Then you choose what to change and read the exact script.</p>
+<figure class="shot"><img src="../assets/shots/safety.webp" width="1280" height="1268" alt="The Server safety dialog" loading="lazy" decoding="async"><figcaption>What Drydock found, and what you can change.</figcaption></figure>
+<h2 id="what-you-can-turn-on">What you can turn on<a class="anchor" href="#what-you-can-turn-on" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Sign in only with a key.</strong> Passwords stop working for SSH, and the root account cannot sign in, unless you use it yourself. Then it needs a key.</li><li><strong>Firewall.</strong> Only the ports you leave ticked stay open. SSH always does. Docker opens the ports of containers past this firewall, so Drydock lists those separately.</li><li><strong>Block repeated failed sign-ins</strong> for one hour, with fail2ban. The address you use at that moment is never blocked.</li><li><strong>Automatic security updates.</strong> The server never restarts by itself.</li></ul>
+<p>These changes work on Ubuntu and Debian.</p>
+<h2 id="you-cannot-lock-yourself-out">You cannot lock yourself out<a class="anchor" href="#you-cannot-lock-yourself-out" aria-label="Link to this section">#</a></h2>
+<p>The server takes changes to sign-in and firewall back after five minutes, unless a completely new sign-in from your computer has worked. This also happens if the server restarts in between. It was tested with two real lock-outs.</p>
+<h2 id="an-account-for-drydock">An account for Drydock<a class="anchor" href="#an-account-for-drydock" aria-label="Link to this section">#</a></h2>
+<p>Drydock can create an account named <code>drydock</code> with its own key and without administrator rights.</p>
+<aside class="note">The account can use Docker, and Docker can reach everything on the server. It keeps Drydock's access apart from yours, but it does not lock Drydock in.</aside>
+<h2 id="take-drydock-off-a-server">Take Drydock off a server<a class="anchor" href="#take-drydock-off-a-server" aria-label="Link to this section">#</a></h2>
+<p><strong>Take Drydock off this server</strong> ends all checks, alerts, releases on push, previews and backups that Drydock runs there. It deletes its account, tokens and keys. Your apps and their data stay and keep running.</p>
+</article><nav class="steps" aria-label="More pages"><a class="prev" href="backups.html"><small>Before this</small>Backups</a><a class="next" href="existing.html"><small>Next</small>Existing apps</a></nav><p class="edit"><a href="https://github.com/Dibae101/drydock-dashboard/edit/main/src/docs/safety.md">Edit this page on GitHub</a></p></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><a class="l2" href="#what-you-can-turn-on">What you can turn on</a><a class="l2" href="#you-cannot-lock-yourself-out">You cannot lock yourself out</a><a class="l2" href="#an-account-for-drydock">An account for Drydock</a><a class="l2" href="#take-drydock-off-a-server">Take Drydock off a server</a></nav></aside>
+</div>
+<footer class="foot">
+<div class="foot-in">
+<div class="foot-brand"><img src="../assets/drydock.svg" width="44" height="44" alt=""><p>Drydock 0.3.0 is a preview.<br>Do not use it for production systems yet.</p></div>
+<nav aria-label="Documentation"><h2>Documentation</h2><a href="../docs/install.html">Install</a><a href="../docs/quickstart.html">First release</a><a href="../docs/architecture.html">Architecture</a><a href="../docs/security.html">Secrets and models</a></nav>
+<nav aria-label="Project"><h2>Project</h2><a href="https://github.com/Dibae101/drydock">Source code</a><a href="https://github.com/Dibae101/drydock/releases">Releases</a><a href="https://github.com/Dibae101/drydock/issues">Report a problem</a><a href="../docs/contributing.html">Work on Drydock</a></nav>
+<nav aria-label="Status"><h2>Status</h2><a href="../docs/roadmap.html">What works, what is next</a><a href="../docs/stacks.html">Tested stacks</a><a href="../docs/limits.html">Limits</a></nav>
+</div>
+<p class="foot-note">Product logos come from <a href="https://github.com/devicons/devicon">Devicon</a> and belong to their owners. Their use here does not mean that these companies support Drydock.</p>
+</footer>
+<dialog id="search" aria-label="Search the documentation"><form method="dialog"><input id="search-text" type="search" placeholder="Search the documentation" autocomplete="off" aria-controls="search-list"><button class="icon" aria-label="Close">Esc</button></form><ol id="search-list"></ol></dialog>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<div class="map">
+<svg class="wide" viewBox="0 0 1180 597" role="img" aria-labelledby="map-t map-d">
+<title id="map-t">How Drydock is built</title>
+<desc id="map-d">On your computer a window talks to an engine, which keeps secret values in protected storage and files in a project folder. The engine sends filtered text to a model of your choice and gets suggestions. A gold line leads from your computer to your approval. Blue lines lead from there to a Linux server and an AWS account. A dashed gold line leads to Google Cloud and Azure, which are in development. A red line ends at: not now, nothing runs. GitHub builds each push, and the server fetches the image.</desc>
+<path class="wire" d="M215 84V106M600 74V104H740"/><path class="head" d="M209 104l6 10 6-10zM209 86l6-10 6 10zM738 98l10 6-10 6z"/>
+<g class="box plain"><rect x="1" y="1" width="428" height="73" rx="4"/><text class="t" x="20" y="31">The model you choose</text><text x="20" y="55">Gets filtered code and logs, never secret values</text></g>
+<g class="box plain"><rect x="470" y="1" width="246" height="73" rx="4"/><text class="t" x="488" y="31">GitHub Actions</text><text x="488" y="55">Tests and builds each push</text></g>
+<text class="lab" x="738" y="128">the server fetches the image</text>
+<g class="lines"><path class="g" d="M429 356H590"/><path class="b" d="M590 356C690 356 660 200 751 200"/><path class="b" d="M590 356H751"/><path class="g dash" d="M590 356C690 356 660 523 751 523"/><path class="r" d="M590 356V462"/><path class="r" d="M562 462H618"/></g>
+<g class="box deep"><rect x="1" y="116" width="428" height="480" rx="4"/><text class="t big" x="24" y="154">Your computer</text>
+<rect class="in" x="24" y="176" width="382" height="86" rx="4"/><text class="t" x="42" y="208">Window</text><text x="42" y="234">Chat, approvals, status, files, costs</text>
+<rect class="in" x="24" y="278" width="382" height="136" rx="4"/><text class="t" x="42" y="310">Engine, one Go program</text><text x="42" y="336">Reads the project and writes the plan</text><text x="42" y="360">Marks risky lines and checks each approval</text><text x="42" y="384">Rehearses, releases and restores</text>
+<rect class="in" x="24" y="430" width="183" height="142" rx="4"/><text class="t" x="42" y="462">Key store</text><text x="42" y="488">Secret values, in</text><text x="42" y="510">the Keychain or</text><text x="42" y="532">Windows DPAPI</text>
+<rect class="in" x="223" y="430" width="183" height="142" rx="4"/><text class="t" x="241" y="462">Project folder</text><text x="241" y="488">Scripts, plans and</text><text x="241" y="510">a record that shows</text><text x="241" y="532">any change to it</text></g>
+<circle class="gate" cx="590" cy="356" r="29"/><path class="tick" d="m577 356 10 10 17-19"/>
+<text class="t mid" x="556" y="288">Your approval</text><text class="mid" x="556" y="311">this text, this machine</text>
+<text class="t mid" x="590" y="498">Not now</text><text class="mid" x="590" y="521">nothing runs</text>
+<g class="box plain"><rect x="751" y="1" width="428" height="271" rx="4"/><text class="t big" x="774" y="38">Linux server, over SSH</text><text x="774" y="62">Any provider. Docker is the only requirement</text>
+<rect class="in" x="774" y="82" width="382" height="44" rx="4"/><text class="t s" x="790" y="110">Front door</text><text x="890" y="110">Caddy leads visitors to one version</text>
+<rect class="in" x="774" y="134" width="183" height="56" rx="4"/><text class="t s" x="790" y="157">New version</text><text x="790" y="179">passes its check</text>
+<rect class="in" x="973" y="134" width="183" height="56" rx="4"/><text class="t s" x="989" y="157">Version before</text><text x="989" y="179">kept for a rollback</text>
+<rect class="in" x="774" y="198" width="382" height="56" rx="4"/><text class="t s" x="790" y="221">Databases, files and backups</text><text x="790" y="243">Next to the app, closed to the outside</text></g>
+<g class="box plain"><rect x="751" y="290" width="428" height="143" rx="4"/><text class="t big" x="774" y="328">AWS account</text><text x="774" y="354">A stack of its own for each app. Drydock shows</text><text x="774" y="378">AWS's list of changes before a release</text></g>
+<g class="box later"><rect x="751" y="451" width="428" height="145" rx="4"/><text class="t big" x="774" y="489">Google Cloud and Azure</text><text x="774" y="515">In development. Tested against a stand-in,</text><text x="774" y="539">not yet in a real account</text></g>
+</svg>
+<svg class="tall" viewBox="0 0 360 1000" role="img" aria-labelledby="map-t map-d">
+<path class="wire" d="M180 86V106"/><path class="head" d="M174 104l6 10 6-10zM174 88l6-10 6 10z"/>
+<g class="box plain"><rect x="1" y="1" width="358" height="75" rx="4"/><text class="t" x="18" y="32">The model you choose</text><text x="18" y="56">Gets filtered text, never secret values</text></g>
+<g class="lines"><path class="g" d="M60 420V512"/><path class="b" d="M60 512V650"/><path class="r" d="M60 512H196"/><path class="r" d="M196 492V532"/></g>
+<g class="box deep"><rect x="1" y="116" width="358" height="318" rx="4"/><text class="t big" x="18" y="151">Your computer</text>
+<rect class="in" x="18" y="170" width="324" height="68" rx="4"/><text class="t" x="32" y="198">Window</text><text x="32" y="221">Chat, approvals, status, files</text>
+<rect class="in" x="18" y="248" width="324" height="90" rx="4"/><text class="t" x="32" y="276">Engine, one Go program</text><text x="32" y="299">Plans, marks risky lines, checks</text><text x="32" y="321">approvals, releases, restores</text>
+<rect class="in" x="18" y="348" width="157" height="68" rx="4"/><text class="t" x="32" y="376">Key store</text><text x="32" y="399">Secret values</text>
+<rect class="in" x="185" y="348" width="157" height="68" rx="4"/><text class="t" x="199" y="376">Project</text><text x="199" y="399">Files and record</text></g>
+<circle class="gate" cx="60" cy="512" r="29"/><path class="tick" d="m47 512 10 10 17-19"/>
+<text class="t" x="102" y="474">Your approval</text><text class="t" x="212" y="508">Not now</text><text x="212" y="531">nothing runs</text>
+<text x="102" y="572">this text, this machine</text>
+<g class="box plain"><rect x="1" y="606" width="358" height="142" rx="4"/><text class="t big" x="18" y="641">Linux server, over SSH</text><text x="18" y="667">Front door, new version, version before,</text><text x="18" y="690">databases and backups. GitHub Actions</text><text x="18" y="713">can build each push for it</text></g>
+<g class="box plain"><rect x="1" y="762" width="358" height="102" rx="4"/><text class="t big" x="18" y="797">AWS account</text><text x="18" y="823">A stack for each app, and AWS's own</text><text x="18" y="846">list of changes before a release</text></g>
+<g class="box later"><rect x="1" y="878" width="358" height="102" rx="4"/><text class="t big" x="18" y="913">Google Cloud and Azure</text><text x="18" y="939">In development, not yet in a real</text><text x="18" y="962">account</text></g>
+</svg>
+</div>

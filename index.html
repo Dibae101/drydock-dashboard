@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drydock: deploy to your own server or cloud from a chat</title>
+<meta name="description" content="A desktop app for Mac and Windows that builds, tests and releases your app to your own Linux server or AWS account. It shows you every script first, and you approve what runs.">
+<meta property="og:title" content="Drydock: deploy to your own server or cloud from a chat">
+<meta property="og:description" content="A desktop app for Mac and Windows that builds, tests and releases your app to your own Linux server or AWS account. It shows you every script first, and you approve what runs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17212b">
+<link rel="icon" href="assets/drydock.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{const t=localStorage.getItem('drydock.theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="home" data-root="">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="index.html"><img src="assets/drydock.svg" width="34" height="34" alt="">Drydock</a>
+<nav aria-label="Main" id="nav"><a href="docs/index.html">Documentation</a><a href="docs/architecture.html">Architecture</a><a href="docs/stacks.html">Tested stacks</a><a href="docs/roadmap.html">Roadmap</a></nav>
+<div class="tools">
+<button type="button" id="search-open" class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></g></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" id="theme" class="icon" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg></button>
+<a class="github" href="https://github.com/Dibae101/drydock"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span>GitHub</span></a>
+<button type="button" id="menu" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<h1>Deploy to your own server or cloud from a chat</h1>
+<p>Drydock is a desktop app for Mac and Windows. Paste a link to your code, and it writes the scripts, builds the app, tries a copy and releases it. You read every script first, and nothing runs until you approve it.</p>
+<div class="acts"><a class="btn main" href="https://github.com/Dibae101/drydock/releases/tag/desktop-v0.3.0">Download 0.3.0</a><a class="btn" href="docs/quickstart.html">Make a first release</a><a class="btn" href="https://github.com/Dibae101/drydock">Source on GitHub</a></div>
+</div>
+<div class="dock">
+<svg class="line in" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M-5 6C45 6 55 50 101 50"/><path class="b" d="M-5 50H101"/><path class="r" d="M-5 94C45 94 55 50 101 50"/></svg>
+<svg class="line out" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M-1 50C45 50 55 6 105 6"/><path class="b" d="M-1 50H105"/><path class="r" d="M-1 50C45 50 55 94 105 94"/></svg>
+<svg class="line both" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M-5 14C28 14 34 50 50 50S72 14 105 14"/><path class="b" d="M-5 50H105"/><path class="r" d="M-5 86C28 86 34 50 50 50S72 86 105 86"/></svg>
+<div class="window"><img class="on-light" src="assets/shots/approve-light.webp" width="2432" height="2020" alt="Drydock asks for approval of a script. It names the server, marks two risky lines in red, and wants the address of the server typed before it runs." fetchpriority="high" decoding="async"><img class="on-dark" src="assets/shots/approve-dark.webp" width="2432" height="2020" alt="Drydock asks for approval of a script. It names the server, marks two risky lines in red, and wants the address of the server typed before it runs." fetchpriority="high" decoding="async"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>The colors of the logo tell you where you stand</h2>
+<p class="sub">Every screen uses the same three. These are pictures of real apps on a test server.</p>
+<div class="trio">
+<article class="blue"><h3>Blue: it runs</h3><p>The app passed its check. Drydock shows how fast it answered, and keeps the version before for a rollback.</p><div class="peek"><img src="assets/shots/healthy.webp" width="2432" height="1200" alt="Status page in blue: Orders from GitHub is healthy, answered in 13 ms." loading="lazy" decoding="async"></div></article>
+<article class="gold"><h3>Gold: your turn</h3><p>Something waits for you, such as an approval, a missing value or a paused job.</p><div class="peek"><img src="assets/shots/paused.webp" width="2432" height="1200" alt="Status page in gold: Night report is paused." loading="lazy" decoding="async"></div></article>
+<article class="red"><h3>Red: it stopped</h3><p>A run failed. The log is one click away, and visitors keep the last version that worked.</p><div class="peek"><img src="assets/shots/failed.webp" width="2432" height="1200" alt="Status page in red: The last run of Night report failed, with the list of runs below." loading="lazy" decoding="async"></div></article>
+</div>
+</div>
+</section>
+
+<section class="band tint">
+<div class="wrap">
+<h2>From a link to a release</h2>
+<div class="walk">
+<div class="walk-list" role="tablist" aria-label="Steps of a release" aria-orientation="vertical">
+<button role="tab" id="w1" aria-controls="p1"><b>Say what you need</b><span>Paste a Git link, add a folder or ZIP, or ask for work on a server.</span></button>
+<button role="tab" id="w2" aria-controls="p2"><b>Choose where it runs</b><span>Any Linux server you reach over SSH, or your AWS account.</span></button>
+<button role="tab" id="w3" aria-controls="p3"><b>See the price first</b><span>Each way to run in AWS shows its cost a month before anything is made.</span></button>
+<button role="tab" id="w4" aria-controls="p4"><b>Rehearse, then release</b><span>A temporary copy has to pass its check. Then the new version takes over.</span></button>
+<button role="tab" id="w5" aria-controls="p5"><b>Know why it failed</b><span>A broken version never goes live. You read its own last words.</span></button>
+<button role="tab" id="w6" aria-controls="p6"><b>Watch the bill</b><span>One page lists what costs money and finds what was left behind.</span></button>
+</div>
+<div class="walk-view">
+<div role="tabpanel" id="p1" aria-labelledby="w1"><img src="assets/shots/start.webp" width="2432" height="1512" alt="The start screen asks: What needs doing? Below it are ways to add code, a server or an AWS account." loading="lazy" decoding="async"></div>
+<div role="tabpanel" id="p2" aria-labelledby="w2"><img src="assets/shots/where.webp" width="2432" height="1512" alt="A card asks where the sample project should run." loading="lazy" decoding="async"></div>
+<div role="tabpanel" id="p3" aria-labelledby="w3"><img class="on-light" src="assets/shots/aws-light.webp" width="2432" height="1512" alt="Ways to run in AWS with prices: small server about 21 dollars a month, containers about 53, Kubernetes about 146 for the cluster." loading="lazy" decoding="async"><img class="on-dark" src="assets/shots/aws-dark.webp" width="2432" height="1512" alt="Ways to run in AWS with prices: small server about 21 dollars a month, containers about 53, Kubernetes about 146 for the cluster." loading="lazy" decoding="async"></div>
+<div role="tabpanel" id="p4" aria-labelledby="w4"><img src="assets/shots/released.webp" width="2432" height="1512" alt="A Go service passed its rehearsal and was released to staging." loading="lazy" decoding="async"></div>
+<div role="tabpanel" id="p5" aria-labelledby="w5"><div class="mat"><img src="assets/shots/why.webp" width="1280" height="798" alt="A dialog says that a version was not released, and shows the error from its log." loading="lazy" decoding="async"></div></div>
+<div role="tabpanel" id="p6" aria-labelledby="w6"><img src="assets/shots/costs.webp" width="2432" height="1512" alt="The Costs page: about 21 dollars a month, one server, and a budget alert." loading="lazy" decoding="async"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="architecture">
+<div class="wrap">
+<h2>Everything passes through your approval</h2>
+<p class="sub">Drydock runs on your computer. There is no Drydock cloud and no account to make. A model can suggest a script. Gold waits for you, blue goes on after your approval, and red ends there.</p>
+<div class="map">
+<svg class="wide" viewBox="0 0 1180 597" role="img" aria-labelledby="map-t map-d">
+<title id="map-t">How Drydock is built</title>
+<desc id="map-d">On your computer a window talks to an engine, which keeps secret values in protected storage and files in a project folder. The engine sends filtered text to a model of your choice and gets suggestions. A gold line leads from your computer to your approval. Blue lines lead from there to a Linux server and an AWS account. A dashed gold line leads to Google Cloud and Azure, which are in development. A red line ends at: not now, nothing runs. GitHub builds each push, and the server fetches the image.</desc>
+<path class="wire" d="M215 84V106M600 74V104H740"/><path class="head" d="M209 104l6 10 6-10zM209 86l6-10 6 10zM738 98l10 6-10 6z"/>
+<g class="box plain"><rect x="1" y="1" width="428" height="73" rx="4"/><text class="t" x="20" y="31">The model you choose</text><text x="20" y="55">Gets filtered code and logs, never secret values</text></g>
+<g class="box plain"><rect x="470" y="1" width="246" height="73" rx="4"/><text class="t" x="488" y="31">GitHub Actions</text><text x="488" y="55">Tests and builds each push</text></g>
+<text class="lab" x="738" y="128">the server fetches the image</text>
+<g class="lines"><path class="g" d="M429 356H590"/><path class="b" d="M590 356C690 356 660 200 751 200"/><path class="b" d="M590 356H751"/><path class="g dash" d="M590 356C690 356 660 523 751 523"/><path class="r" d="M590 356V462"/><path class="r" d="M562 462H618"/></g>
+<g class="box deep"><rect x="1" y="116" width="428" height="480" rx="4"/><text class="t big" x="24" y="154">Your computer</text>
+<rect class="in" x="24" y="176" width="382" height="86" rx="4"/><text class="t" x="42" y="208">Window</text><text x="42" y="234">Chat, approvals, status, files, costs</text>
+<rect class="in" x="24" y="278" width="382" height="136" rx="4"/><text class="t" x="42" y="310">Engine, one Go program</text><text x="42" y="336">Reads the project and writes the plan</text><text x="42" y="360">Marks risky lines and checks each approval</text><text x="42" y="384">Rehearses, releases and restores</text>
+<rect class="in" x="24" y="430" width="183" height="142" rx="4"/><text class="t" x="42" y="462">Key store</text><text x="42" y="488">Secret values, in</text><text x="42" y="510">the Keychain or</text><text x="42" y="532">Windows DPAPI</text>
+<rect class="in" x="223" y="430" width="183" height="142" rx="4"/><text class="t" x="241" y="462">Project folder</text><text x="241" y="488">Scripts, plans and</text><text x="241" y="510">a record that shows</text><text x="241" y="532">any change to it</text></g>
+<circle class="gate" cx="590" cy="356" r="29"/><path class="tick" d="m577 356 10 10 17-19"/>
+<text class="t mid" x="556" y="288">Your approval</text><text class="mid" x="556" y="311">this text, this machine</text>
+<text class="t mid" x="590" y="498">Not now</text><text class="mid" x="590" y="521">nothing runs</text>
+<g class="box plain"><rect x="751" y="1" width="428" height="271" rx="4"/><text class="t big" x="774" y="38">Linux server, over SSH</text><text x="774" y="62">Any provider. Docker is the only requirement</text>
+<rect class="in" x="774" y="82" width="382" height="44" rx="4"/><text class="t s" x="790" y="110">Front door</text><text x="890" y="110">Caddy leads visitors to one version</text>
+<rect class="in" x="774" y="134" width="183" height="56" rx="4"/><text class="t s" x="790" y="157">New version</text><text x="790" y="179">passes its check</text>
+<rect class="in" x="973" y="134" width="183" height="56" rx="4"/><text class="t s" x="989" y="157">Version before</text><text x="989" y="179">kept for a rollback</text>
+<rect class="in" x="774" y="198" width="382" height="56" rx="4"/><text class="t s" x="790" y="221">Databases, files and backups</text><text x="790" y="243">Next to the app, closed to the outside</text></g>
+<g class="box plain"><rect x="751" y="290" width="428" height="143" rx="4"/><text class="t big" x="774" y="328">AWS account</text><text x="774" y="354">A stack of its own for each app. Drydock shows</text><text x="774" y="378">AWS's list of changes before a release</text></g>
+<g class="box later"><rect x="751" y="451" width="428" height="145" rx="4"/><text class="t big" x="774" y="489">Google Cloud and Azure</text><text x="774" y="515">In development. Tested against a stand-in,</text><text x="774" y="539">not yet in a real account</text></g>
+</svg>
+<svg class="tall" viewBox="0 0 360 1000" role="img" aria-labelledby="map-t map-d">
+<path class="wire" d="M180 86V106"/><path class="head" d="M174 104l6 10 6-10zM174 88l6-10 6 10z"/>
+<g class="box plain"><rect x="1" y="1" width="358" height="75" rx="4"/><text class="t" x="18" y="32">The model you choose</text><text x="18" y="56">Gets filtered text, never secret values</text></g>
+<g class="lines"><path class="g" d="M60 420V512"/><path class="b" d="M60 512V650"/><path class="r" d="M60 512H196"/><path class="r" d="M196 492V532"/></g>
+<g class="box deep"><rect x="1" y="116" width="358" height="318" rx="4"/><text class="t big" x="18" y="151">Your computer</text>
+<rect class="in" x="18" y="170" width="324" height="68" rx="4"/><text class="t" x="32" y="198">Window</text><text x="32" y="221">Chat, approvals, status, files</text>
+<rect class="in" x="18" y="248" width="324" height="90" rx="4"/><text class="t" x="32" y="276">Engine, one Go program</text><text x="32" y="299">Plans, marks risky lines, checks</text><text x="32" y="321">approvals, releases, restores</text>
+<rect class="in" x="18" y="348" width="157" height="68" rx="4"/><text class="t" x="32" y="376">Key store</text><text x="32" y="399">Secret values</text>
+<rect class="in" x="185" y="348" width="157" height="68" rx="4"/><text class="t" x="199" y="376">Project</text><text x="199" y="399">Files and record</text></g>
+<circle class="gate" cx="60" cy="512" r="29"/><path class="tick" d="m47 512 10 10 17-19"/>
+<text class="t" x="102" y="474">Your approval</text><text class="t" x="212" y="508">Not now</text><text x="212" y="531">nothing runs</text>
+<text x="102" y="572">this text, this machine</text>
+<g class="box plain"><rect x="1" y="606" width="358" height="142" rx="4"/><text class="t big" x="18" y="641">Linux server, over SSH</text><text x="18" y="667">Front door, new version, version before,</text><text x="18" y="690">databases and backups. GitHub Actions</text><text x="18" y="713">can build each push for it</text></g>
+<g class="box plain"><rect x="1" y="762" width="358" height="102" rx="4"/><text class="t big" x="18" y="797">AWS account</text><text x="18" y="823">A stack for each app, and AWS's own</text><text x="18" y="846">list of changes before a release</text></g>
+<g class="box later"><rect x="1" y="878" width="358" height="102" rx="4"/><text class="t big" x="18" y="913">Google Cloud and Azure</text><text x="18" y="939">In development, not yet in a real</text><text x="18" y="962">account</text></g>
+</svg>
+</div>
+<p><a class="more" href="docs/architecture.html">Read how each part works</a></p>
+</div>
+</section>
+
+<section class="band tint">
+<div class="wrap">
+<h2>What works today, and what is in development</h2>
+<p class="sub">Blue ran for real, on a rented Linux server or in a real AWS account. Gold is written and tested against a stand-in, but has not run for real yet.</p>
+<div class="two">
+<div><h3><span class="state" data-state="works"><i></i>Works today</span></h3><ul class="ticks">
+<li><b>Releases to a Linux server</b> with a rehearsal, a backup, a health check and a way back</li>
+<li><b>Scripts from chat</b> with risky lines marked, live output and Stop</li>
+<li><b>Deploy on push</b> from GitHub, with a private copy for each pull request</li>
+<li><b>PostgreSQL, MySQL and MongoDB</b> next to the app, backed up and restored</li>
+<li><b>AWS:</b> a small server, a Lambda function, a website, and private containers on Fargate</li>
+<li><b>Server safety:</b> key-only sign-in, firewall and updates that undo themselves if you are locked out</li>
+<li><b>Apps that already run</b> can be brought in, and handed back with one click</li>
+<li><b>Mac, Windows and Linux installers</b> for Electron apps, through GitHub Actions</li>
+</ul></div>
+<div><h3><span class="state" data-state="lab"><i></i>In development</span></h3><ul class="ticks lab">
+<li><b>AWS containers with a public address</b> or with Amazon's own database</li>
+<li><b>Kubernetes on EKS</b>, CloudFront and load balancers</li>
+<li><b>Jenkins</b> that delivers new commits to AWS</li>
+<li><b>Google Cloud Run</b> and <b>Azure Container Apps</b></li>
+<li><b>Your own domain with HTTPS</b></li>
+<li><b>Messages</b> to Slack, Discord, Teams and ntfy</li>
+<li><b>Budget alerts</b> and AWS's own cost count</li>
+</ul><h3><span class="state" data-state="next"><i></i>Planned</span></h3><ul class="ticks next">
+<li><b>Signed installers</b> for Mac and Windows</li>
+<li><b>Several servers</b> behind one load balancer</li>
+</ul></div>
+</div>
+<p><a class="more" href="docs/roadmap.html">See the full list with the evidence</a></p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Stacks that were released for real</h2>
+<p class="sub">Drydock reads the project and writes the build recipe. A Dockerfile of your own works too.</p>
+<ul class="marks"><li><img src="assets/marks/nodejs.svg" width="28" height="28" alt="" loading="lazy">Node.js</li><li><img src="assets/marks/python.svg" width="28" height="28" alt="" loading="lazy">Python</li><li><img src="assets/marks/java.svg" width="28" height="28" alt="" loading="lazy">Java Spring</li><li><img src="assets/marks/dotnetcore.svg" width="28" height="28" alt="" loading="lazy">.NET</li><li><img src="assets/marks/php.svg" width="28" height="28" alt="" loading="lazy">PHP</li><li><img src="assets/marks/ruby.svg" width="28" height="28" alt="" loading="lazy">Ruby on Rails</li><li><img src="assets/marks/go.svg" width="28" height="28" alt="" loading="lazy">Go</li><li><img src="assets/marks/rust.svg" width="28" height="28" alt="" loading="lazy">Rust</li><li><img src="assets/marks/elixir.svg" width="28" height="28" alt="" loading="lazy">Elixir</li><li><img src="assets/marks/docker.svg" width="28" height="28" alt="" loading="lazy">Your Dockerfile</li></ul>
+<h3 class="gap">Tools that were installed and used from the chat</h3>
+<ul class="marks small"><li><img src="assets/marks/kubernetes.svg" width="28" height="28" alt="" loading="lazy">Kubernetes (k3s)</li><li><img src="assets/marks/helm.svg" width="28" height="28" alt="" loading="lazy">Helm</li><li><img src="assets/marks/argocd.svg" width="28" height="28" alt="" loading="lazy">Argo CD</li><li><img src="assets/marks/terraform.svg" width="28" height="28" alt="" loading="lazy">Terraform</li><li><img src="assets/marks/ansible.svg" width="28" height="28" alt="" loading="lazy">Ansible</li><li><img src="assets/marks/pulumi.svg" width="28" height="28" alt="" loading="lazy">Pulumi</li><li><img src="assets/marks/packer.svg" width="28" height="28" alt="" loading="lazy">Packer</li><li><img src="assets/marks/prometheus.svg" width="28" height="28" alt="" loading="lazy">Prometheus</li><li><img src="assets/marks/grafana.svg" width="28" height="28" alt="" loading="lazy">Grafana</li><li><img src="assets/marks/grafanaloki.svg" width="28" height="28" alt="" loading="lazy">Loki</li><li><img src="assets/marks/opentelemetry.svg" width="28" height="28" alt="" loading="lazy">OpenTelemetry</li><li><img src="assets/marks/podman.svg" width="28" height="28" alt="" loading="lazy">Podman</li></ul>
+<p><a class="more" href="docs/stacks.html">All stacks, databases and tools</a></p>
+</div>
+</section>
+
+<section class="band deep">
+<div class="wrap split">
+<div>
+<h2>Built so that a mistake stays small</h2>
+<dl class="facts">
+<div><dt>Secrets stay out of the chat</dt><dd>You enter them in a private form. They go to your server or to AWS, never to the model, the project or a log.</dd></div>
+<div><dt>Approval covers exact bytes</dt><dd>If the script or the machine changes after you read it, Drydock asks again.</dd></div>
+<div><dt>Loss needs a typed name</dt><dd>A script that can destroy something runs only after you type the name of the machine.</dd></div>
+<div><dt>The record shows tampering</dt><dd>Each approval, command and result carries the fingerprint of the entry before it.</dd></div>
+</dl>
+<p><a class="more" href="docs/security.html">Read about secrets and models</a></p>
+</div>
+<div class="mat"><img src="assets/shots/safety.webp" width="1280" height="1268" alt="The Server safety dialog lists open ports, sign-in blocking and updates, and shows the script before it runs." loading="lazy" decoding="async"></div>
+</div>
+</section>
+
+<section class="band start">
+<div class="wrap">
+<h2>Try it</h2>
+<div class="get">
+<a href="https://github.com/Dibae101/drydock/releases/download/desktop-v0.3.0/Drydock-mac-arm64-0.3.0.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac, Apple chip</b><span>DMG, 133 MB</span></a>
+<a href="https://github.com/Dibae101/drydock/releases/download/desktop-v0.3.0/Drydock-mac-x64-0.3.0.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac, Intel chip</b><span>DMG, 138 MB</span></a>
+<a href="https://github.com/Dibae101/drydock/releases/download/desktop-v0.3.0/Drydock-win-x64-0.3.0.exe"><img src="assets/marks/windows11.svg" width="34" height="34" alt=""><b>Windows, 64-bit</b><span>EXE, 137 MB</span></a>
+</div>
+<p class="sub">0.3.0 is a preview, and the installers are not signed yet, so your system may warn you. <a href="docs/install.html">Check your download and install it</a>. To run it from source you need Go 1.25:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>git clone https://github.com/Dibae101/drydock.git
+cd drydock
+go run ./cmd/drydock serve</code></pre></div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="foot-in">
+<div class="foot-brand"><img src="assets/drydock.svg" width="44" height="44" alt=""><p>Drydock 0.3.0 is a preview.<br>Do not use it for production systems yet.</p></div>
+<nav aria-label="Documentation"><h2>Documentation</h2><a href="docs/install.html">Install</a><a href="docs/quickstart.html">First release</a><a href="docs/architecture.html">Architecture</a><a href="docs/security.html">Secrets and models</a></nav>
+<nav aria-label="Project"><h2>Project</h2><a href="https://github.com/Dibae101/drydock">Source code</a><a href="https://github.com/Dibae101/drydock/releases">Releases</a><a href="https://github.com/Dibae101/drydock/issues">Report a problem</a><a href="docs/contributing.html">Work on Drydock</a></nav>
+<nav aria-label="Status"><h2>Status</h2><a href="docs/roadmap.html">What works, what is next</a><a href="docs/stacks.html">Tested stacks</a><a href="docs/limits.html">Limits</a></nav>
+</div>
+<p class="foot-note">Product logos come from <a href="https://github.com/devicons/devicon">Devicon</a> and belong to their owners. Their use here does not mean that these companies support Drydock.</p>
+</footer>
+<dialog id="search" aria-label="Search the documentation"><form method="dialog"><input id="search-text" type="search" placeholder="Search the documentation" autocomplete="off" aria-controls="search-list"><button class="icon" aria-label="Close">Esc</button></form><ol id="search-list"></ol></dialog>
+<script src="assets/search.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

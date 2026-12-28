@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Drydock · Drydock</title>
+<meta name="description" content="Download the app for Mac or Windows, or run it from source with Go.">
+<meta property="og:title" content="Install Drydock · Drydock">
+<meta property="og:description" content="Download the app for Mac or Windows, or run it from source with Go.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17212b">
+<link rel="icon" href="../assets/drydock.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{const t=localStorage.getItem('drydock.theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs" data-root="../">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><img src="../assets/drydock.svg" width="34" height="34" alt="">Drydock</a>
+<nav aria-label="Main" id="nav"><a href="../docs/index.html" aria-current="page">Documentation</a><a href="../docs/architecture.html">Architecture</a><a href="../docs/stacks.html">Tested stacks</a><a href="../docs/roadmap.html">Roadmap</a></nav>
+<div class="tools">
+<button type="button" id="search-open" class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></g></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" id="theme" class="icon" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg></button>
+<a class="github" href="https://github.com/Dibae101/drydock"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span>GitHub</span></a>
+<button type="button" id="menu" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<div class="docs-in">
+<aside class="side"><details open><summary>All pages</summary><nav aria-label="Documentation pages"><h2>Start here</h2><ul><li><a href="index.html">What is Drydock?</a></li><li><a href="install.html" aria-current="page">Install</a></li><li><a href="quickstart.html">First release</a></li><li><a href="concepts.html">Words and ideas</a></li><li><a href="architecture.html">Architecture</a></li></ul><h2>Deploy</h2><ul><li><a href="chat.html">Scripts from chat</a></li><li><a href="server.html">To a Linux server</a></li><li><a href="aws.html">To AWS</a></li><li><a href="clouds.html">To Google Cloud or Azure</a></li><li><a href="push.html">Release on push</a></li><li><a href="installers.html">Desktop apps</a></li></ul><h2>Run</h2><ul><li><a href="running.html">Status and alerts</a></li><li><a href="backups.html">Backups</a></li><li><a href="safety.html">Server safety</a></li><li><a href="existing.html">Existing apps</a></li></ul><h2>Trust</h2><ul><li><a href="security.html">Secrets and models</a></li><li><a href="stacks.html">Tested stacks</a></li><li><a href="limits.html">Limits and help</a></li></ul><h2>Project</h2><ul><li><a href="roadmap.html">Roadmap</a></li><li><a href="contributing.html">Work on Drydock</a></li></ul></nav></details></aside>
+<main id="main"><article><p class="where">Start here</p><h1>Install Drydock</h1><p class="lead">Download the app for Mac or Windows, or run it from source with Go.</p>
+<h2 id="mac-and-windows">Mac and Windows<a class="anchor" href="#mac-and-windows" aria-label="Link to this section">#</a></h2>
+<p>Get the file for your computer from the <a href="https://github.com/Dibae101/drydock/releases" rel="noopener">releases page</a>.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Computer</th><th scope="col">File</th></tr></thead><tbody><tr><td data-l="Computer">Mac with an Apple chip</td><td data-l="File"><code>Drydock-mac-arm64-0.3.0.dmg</code></td></tr><tr><td data-l="Computer">Mac with an Intel chip</td><td data-l="File"><code>Drydock-mac-x64-0.3.0.dmg</code></td></tr><tr><td data-l="Computer">Windows, 64-bit</td><td data-l="File"><code>Drydock-win-x64-0.3.0.exe</code></td></tr></tbody></table></div>
+<p>The installers are not signed yet, so your system may warn you when you open the app for the first time. Compare the file with <code>SHA256SUMS.txt</code> on the same page before you install it.</p>
+<p>On a Mac:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>shasum -a 256 ~/Downloads/Drydock-mac-arm64-0.3.0.dmg</code></pre></div>
+<p>On Windows, in PowerShell:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>Get-FileHash &quot;$HOME\Downloads\Drydock-win-x64-0.3.0.exe&quot;</code></pre></div>
+<aside class="note">On Windows the app has passed its automatic tests and its start check. It has not been used there for real work yet.</aside>
+<h2 id="from-source">From source<a class="anchor" href="#from-source" aria-label="Link to this section">#</a></h2>
+<p>You need Go 1.25 or newer. The engine uses no other Go packages.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>git clone https://github.com/Dibae101/drydock.git
+cd drydock
+go run ./cmd/drydock serve</code></pre></div>
+<p>Then open <code>http://127.0.0.1:8765</code>. This version runs in your browser and keeps its own data, apart from the desktop app.</p>
+<p>To start the desktop app from source, build the engine first. You need Node.js as well.</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>make desktop-local
+cd desktop
+npm install
+npm start</code></pre></div>
+<h2 id="connect-a-model">Connect a model<a class="anchor" href="#connect-a-model" aria-label="Link to this section">#</a></h2>
+<p>A model explains errors and writes scripts. You can deploy without one, but then you get no explanations and no suggested fixes.</p>
+<ol><li>Open <strong>Models</strong> in the left bar.</li><li>Choose OpenAI, Anthropic, OpenRouter or any address that speaks the OpenAI API.</li><li>Enter your key and choose <strong>Check connection</strong>.</li></ol>
+<p>You can add a second model. It answers when the first one fails twice or takes over a minute. Read <a href="security.html">what a model gets to see</a>.</p>
+<aside class="note">So far, one model has been used for the real tests, through an address that speaks the OpenAI API. Other providers are built in but have had less testing.</aside>
+<h2 id="updates">Updates<a class="anchor" href="#updates" aria-label="Link to this section">#</a></h2>
+<p><strong>Settings</strong>, then <strong>Check for updates</strong>, compares your version with the newest release. You install updates by hand.</p>
+</article><nav class="steps" aria-label="More pages"><a class="prev" href="index.html"><small>Before this</small>What is Drydock?</a><a class="next" href="quickstart.html"><small>Next</small>First release</a></nav><p class="edit"><a href="https://github.com/Dibae101/drydock-dashboard/edit/main/src/docs/install.md">Edit this page on GitHub</a></p></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><a class="l2" href="#mac-and-windows">Mac and Windows</a><a class="l2" href="#from-source">From source</a><a class="l2" href="#connect-a-model">Connect a model</a><a class="l2" href="#updates">Updates</a></nav></aside>
+</div>
+<footer class="foot">
+<div class="foot-in">
+<div class="foot-brand"><img src="../assets/drydock.svg" width="44" height="44" alt=""><p>Drydock 0.3.0 is a preview.<br>Do not use it for production systems yet.</p></div>
+<nav aria-label="Documentation"><h2>Documentation</h2><a href="../docs/install.html">Install</a><a href="../docs/quickstart.html">First release</a><a href="../docs/architecture.html">Architecture</a><a href="../docs/security.html">Secrets and models</a></nav>
+<nav aria-label="Project"><h2>Project</h2><a href="https://github.com/Dibae101/drydock">Source code</a><a href="https://github.com/Dibae101/drydock/releases">Releases</a><a href="https://github.com/Dibae101/drydock/issues">Report a problem</a><a href="../docs/contributing.html">Work on Drydock</a></nav>
+<nav aria-label="Status"><h2>Status</h2><a href="../docs/roadmap.html">What works, what is next</a><a href="../docs/stacks.html">Tested stacks</a><a href="../docs/limits.html">Limits</a></nav>
+</div>
+<p class="foot-note">Product logos come from <a href="https://github.com/devicons/devicon">Devicon</a> and belong to their owners. Their use here does not mean that these companies support Drydock.</p>
+</footer>
+<dialog id="search" aria-label="Search the documentation"><form method="dialog"><input id="search-text" type="search" placeholder="Search the documentation" autocomplete="off" aria-controls="search-list"><button class="icon" aria-label="Close">Esc</button></form><ol id="search-list"></ol></dialog>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

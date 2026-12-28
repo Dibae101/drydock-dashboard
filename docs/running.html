@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Look after a running app · Drydock</title>
+<meta name="description" content="Health, logs, alerts, page checks and rollback for an app that is live.">
+<meta property="og:title" content="Look after a running app · Drydock">
+<meta property="og:description" content="Health, logs, alerts, page checks and rollback for an app that is live.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17212b">
+<link rel="icon" href="../assets/drydock.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{const t=localStorage.getItem('drydock.theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs" data-root="../">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<a class="brand" href="../index.html"><img src="../assets/drydock.svg" width="34" height="34" alt="">Drydock</a>
+<nav aria-label="Main" id="nav"><a href="../docs/index.html" aria-current="page">Documentation</a><a href="../docs/architecture.html">Architecture</a><a href="../docs/stacks.html">Tested stacks</a><a href="../docs/roadmap.html">Roadmap</a></nav>
+<div class="tools">
+<button type="button" id="search-open" class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></g></svg><span>Search</span><kbd>/</kbd></button>
+<button type="button" id="theme" class="icon" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg></button>
+<a class="github" href="https://github.com/Dibae101/drydock"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span>GitHub</span></a>
+<button type="button" id="menu" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<div class="docs-in">
+<aside class="side"><details open><summary>All pages</summary><nav aria-label="Documentation pages"><h2>Start here</h2><ul><li><a href="index.html">What is Drydock?</a></li><li><a href="install.html">Install</a></li><li><a href="quickstart.html">First release</a></li><li><a href="concepts.html">Words and ideas</a></li><li><a href="architecture.html">Architecture</a></li></ul><h2>Deploy</h2><ul><li><a href="chat.html">Scripts from chat</a></li><li><a href="server.html">To a Linux server</a></li><li><a href="aws.html">To AWS</a></li><li><a href="clouds.html">To Google Cloud or Azure</a></li><li><a href="push.html">Release on push</a></li><li><a href="installers.html">Desktop apps</a></li></ul><h2>Run</h2><ul><li><a href="running.html" aria-current="page">Status and alerts</a></li><li><a href="backups.html">Backups</a></li><li><a href="safety.html">Server safety</a></li><li><a href="existing.html">Existing apps</a></li></ul><h2>Trust</h2><ul><li><a href="security.html">Secrets and models</a></li><li><a href="stacks.html">Tested stacks</a></li><li><a href="limits.html">Limits and help</a></li></ul><h2>Project</h2><ul><li><a href="roadmap.html">Roadmap</a></li><li><a href="contributing.html">Work on Drydock</a></li></ul></nav></details></aside>
+<main id="main"><article><p class="where">Run</p><h1>Look after a running app</h1><p class="lead">Health, logs, alerts, page checks and rollback for an app that is live.</p>
+<figure class="shot"><img src="../assets/shots/healthy.webp" width="2432" height="1200" alt="The Status page of a healthy app" loading="lazy" decoding="async"><figcaption>The Status page. Blue means that the last check passed.</figcaption></figure>
+<p>Open <strong>Status</strong>, or say what you want in the chat.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Say</th><th scope="col">You get</th></tr></thead><tbody><tr><td data-l="Say">is my app healthy?</td><td data-l="You get">State, health check, memory and the recent log</td></tr><tr><td data-l="Say">set up alerts</td><td data-l="You get">A check every minute from the server</td></tr><tr><td data-l="Say">check my app's pages</td><td data-l="You get">A list of broken pages, files, API calls and script errors</td></tr><tr><td data-l="Say">roll back</td><td data-l="You get">A confirmation, then the version before</td></tr><tr><td data-l="Say">release again</td><td data-l="You get">The newest commit or the present state of your folder, built and tested</td></tr><tr><td data-l="Say">show me the record</td><td data-l="You get">Every approval, command and result</td></tr></tbody></table></div>
+<h2 id="alerts">Alerts<a class="anchor" href="#alerts" aria-label="Link to this section">#</a></h2>
+<p>The server itself checks the app every minute, also while your computer is off. With a webhook address you also get messages when the app is down, recovered, crashed, released, rolled back or when a release failed. Drydock also reports a full disk, a certificate that ends in less than two weeks, and waiting security updates.</p>
+<p>When you open Drydock after an alert, the chat shows it with the log from that moment.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Status</th></tr></thead><tbody><tr><td data-l="Part">Checks from the server, with the log of the moment</td><td data-l="Status"><span class="state" data-state="works"><i></i>Works today</span></td></tr><tr><td data-l="Part">Messages to Slack, Discord, Teams, ntfy or another webhook</td><td data-l="Status"><span class="state" data-state="lab"><i></i>In development</span></td></tr></tbody></table></div>
+<h2 id="page-check">Page check<a class="anchor" href="#page-check" aria-label="Link to this section">#</a></h2>
+<p>Drydock opens the pages of the released app like a visitor. It lists broken pages, missing files, failed API calls and script errors, and suggests what to do. It never sends a form.</p>
+<h2 id="roll-back">Roll back<a class="anchor" href="#roll-back" aria-label="Link to this section">#</a></h2>
+<p>A rollback starts the version before and checks it. It does not undo changes to a database. To bring data back, use a <a href="backups.html">backup</a>.</p>
+<h2 id="jobs">Jobs<a class="anchor" href="#jobs" aria-label="Link to this section">#</a></h2>
+<p>A scheduled job shows its last runs, how long they took and what they printed. You can pause it or run it now.</p>
+<figure class="shot"><img src="../assets/shots/failed.webp" width="2432" height="1200" alt="A job whose last run failed" loading="lazy" decoding="async"><figcaption>A scheduled job whose last run failed. Its runs are listed below.</figcaption></figure>
+<h2 id="costs">Costs<a class="anchor" href="#costs" aria-label="Link to this section">#</a></h2>
+<p><strong>Costs</strong> in the left bar lists what each app and server costs a month and finds what was left behind in AWS. For a server that you brought yourself, the bill of your provider counts.</p>
+<h2 id="remove-an-app">Remove an app<a class="anchor" href="#remove-an-app" aria-label="Link to this section">#</a></h2>
+<p><strong>Status</strong>, then <strong>Remove</strong>, takes the app off the server and keeps its data. <strong>Delete the data too</strong> also deletes its databases, files, values and the backups on that server, after you type the name of the environment.</p>
+<aside class="note">Remove the app before you remove the project from Drydock. An app that is still released keeps running, and Drydock can no longer manage it.</aside>
+</article><nav class="steps" aria-label="More pages"><a class="prev" href="installers.html"><small>Before this</small>Desktop apps</a><a class="next" href="backups.html"><small>Next</small>Backups</a></nav><p class="edit"><a href="https://github.com/Dibae101/drydock-dashboard/edit/main/src/docs/running.md">Edit this page on GitHub</a></p></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><a class="l2" href="#alerts">Alerts</a><a class="l2" href="#page-check">Page check</a><a class="l2" href="#roll-back">Roll back</a><a class="l2" href="#jobs">Jobs</a><a class="l2" href="#costs">Costs</a><a class="l2" href="#remove-an-app">Remove an app</a></nav></aside>
+</div>
+<footer class="foot">
+<div class="foot-in">
+<div class="foot-brand"><img src="../assets/drydock.svg" width="44" height="44" alt=""><p>Drydock 0.3.0 is a preview.<br>Do not use it for production systems yet.</p></div>
+<nav aria-label="Documentation"><h2>Documentation</h2><a href="../docs/install.html">Install</a><a href="../docs/quickstart.html">First release</a><a href="../docs/architecture.html">Architecture</a><a href="../docs/security.html">Secrets and models</a></nav>
+<nav aria-label="Project"><h2>Project</h2><a href="https://github.com/Dibae101/drydock">Source code</a><a href="https://github.com/Dibae101/drydock/releases">Releases</a><a href="https://github.com/Dibae101/drydock/issues">Report a problem</a><a href="../docs/contributing.html">Work on Drydock</a></nav>
+<nav aria-label="Status"><h2>Status</h2><a href="../docs/roadmap.html">What works, what is next</a><a href="../docs/stacks.html">Tested stacks</a><a href="../docs/limits.html">Limits</a></nav>
+</div>
+<p class="foot-note">Product logos come from <a href="https://github.com/devicons/devicon">Devicon</a> and belong to their owners. Their use here does not mean that these companies support Drydock.</p>
+</footer>
+<dialog id="search" aria-label="Search the documentation"><form method="dialog"><input id="search-text" type="search" placeholder="Search the documentation" autocomplete="off" aria-controls="search-list"><button class="icon" aria-label="Close">Esc</button></form><ol id="search-list"></ol></dialog>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
