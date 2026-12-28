@@ -7,26 +7,26 @@ summary: Download the app for Mac or Windows, or run it from source with Go.
 ---
 ## Mac and Windows
 
-Get the file for your computer from the [releases page](https://github.com/Dibae101/drydock/releases).
+The newest version is {{version}} from {{date}}. Get the file for your computer from [GitHub]({{repo}}/releases/tag/desktop-v{{version}}).
 
 | Computer | File |
 | --- | --- |
-| Mac with an Apple chip | `Drydock-mac-arm64-0.3.0.dmg` |
-| Mac with an Intel chip | `Drydock-mac-x64-0.3.0.dmg` |
-| Windows, 64-bit | `Drydock-win-x64-0.3.0.exe` |
+| Mac with an Apple chip | `Drydock-mac-arm64-{{version}}.dmg` |
+| Mac with an Intel chip | `Drydock-mac-x64-{{version}}.dmg` |
+| Windows, 64-bit | `Drydock-win-x64-{{version}}.exe` |
 
 The installers are not signed yet, so your system may warn you when you open the app for the first time. Compare the file with `SHA256SUMS.txt` on the same page before you install it.
 
 On a Mac:
 
 ```bash
-shasum -a 256 ~/Downloads/Drydock-mac-arm64-0.3.0.dmg
+shasum -a 256 ~/Downloads/Drydock-mac-arm64-{{version}}.dmg
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-Get-FileHash "$HOME\Downloads\Drydock-win-x64-0.3.0.exe"
+Get-FileHash "$HOME\Downloads\Drydock-win-x64-{{version}}.exe"
 ```
 
 > On Windows the app has passed its automatic tests and its start check. It has not been used there for real work yet.
@@ -66,4 +66,4 @@ You can add a second model. It answers when the first one fails twice or takes o
 
 ## Updates
 
-**Settings**, then **Check for updates**, compares your version with the newest release. You install updates by hand.
+**Settings**, then **Check for updates**, compares your version with the newest release. You install updates by hand. [Releases](releases.md) lists what changed.

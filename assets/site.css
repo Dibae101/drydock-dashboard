@@ -159,6 +159,8 @@ p:has(>.more){margin:22px 0 -14px}.more{display:inline-block;font-weight:650;pad
 .edit{font-size:15px;margin-top:22px}
 .docs .marks{margin-top:18px;padding:0!important}.docs .marks li{margin:0!important;padding-left:18px!important}
 @media(min-width:1181px){.broad{grid-template-columns:250px minmax(0,1fr)}.broad .toc{display:none}.docs .broad .map .wide{display:block}.docs .broad .map .tall{display:none}.broad .table{max-width:60rem}}
+/* Releases */
+.release+.release{margin-top:40px;padding-top:2px;border-top:1px solid var(--rule)}.release h2{margin-top:26px!important}.release details{max-width:46rem}.release summary{padding:10px 0;cursor:pointer;font-weight:650;color:var(--link)}
 
 /* Footer */
 .foot{background:var(--slate);color:#c9d4de;padding:56px var(--side) 34px;border-top:1px solid #30404f;font-size:16px}

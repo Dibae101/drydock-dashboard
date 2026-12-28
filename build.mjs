@@ -1,25 +1,31 @@
-// Builds the site from src/. Run: node build.mjs
+// Builds the site from src/ and assets/ into dist/. Run: node build.mjs
 // No packages to install. The result is plain HTML that opens from any folder.
-import {readFileSync as read,writeFileSync as write,readdirSync as list,mkdirSync as make,rmSync as remove} from 'node:fs';
+import {readFileSync as read,writeFileSync as write,readdirSync as list,mkdirSync as make,rmSync as remove,cpSync as copy} from 'node:fs';
 
-const site={version:'0.3.0',repo:'https://github.com/Dibae101/drydock',here:'https://github.com/Dibae101/drydock-dashboard'};
+// update.mjs keeps this list equal to the releases on GitHub. The newest is first.
+const releases=JSON.parse(read('src/releases.json','utf8')),newest=releases[0];
+const mb=n=>Math.round(n/1e6)+' MB',day=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const site={version:newest.version,date:day(newest.date),mac:mb(newest.files.mac),intel:mb(newest.files.intel),windows:mb(newest.files.windows),repo:'https://github.com/Dibae101/drydock',here:'https://github.com/Dibae101/drydock-dashboard'};
+// {{version}} and the like, and text that only a preview shows: {{#preview}}...{{/preview}}
+const fill=s=>s.replace(/\{\{#preview\}\}([\s\S]*?)\{\{\/preview\}\}/g,(_,t)=>newest.preview?t:'').replace(/\{\{(\w+)\}\}/g,(all,k)=>site[k]??all);
 const groups=['Start here','Deploy','Run','Trust','Project'];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const slug=s=>s.toLowerCase().replace(/<[^>]+>|&\w+;/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const states={works:'Works today',lab:'In development',next:'Planned'};
 const chip=k=>`<span class="state" data-state="${k}"><i></i>${states[k]}</span>`;
 
-function inline(s){
+// Release notes come from GitHub, so they may hold no HTML and only links to the web.
+function inline(s,notes){
  const keep=[],hold=h=>'\u0001'+(keep.push(h)-1)+'\u0001';
  s=s.replace(/`([^`]+)`/g,(_,c)=>hold(`<code>${esc(c)}</code>`));
  s=esc(s).replace(/\[\[(works|lab|next)\]\]/g,(_,k)=>hold(chip(k)))
-  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_,t,u)=>`<a href="${u.replace(/^(?!https?:)([\w-]+)\.md/,'$1.html')}"${/^https?:/.test(u)?' rel="noopener"':''}>${t}</a>`)
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_,t,u)=>notes&&!/^https:/.test(u)?t:`<a href="${u.replace(/^(?!https?:)([\w-]+)\.md/,'$1.html')}"${/^https?:/.test(u)?' rel="noopener"':''}>${t}</a>`)
   .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
  return s.replace(/\u0001(\d+)\u0001/g,(_,i)=>keep[i]);
 }
 const map=read('src/map.html','utf8').trim();
 // The part of Markdown that these pages use.
-function markdown(src){
+function markdown(src,notes){
  const out=[],toc=[],text=[],L=src.split('\n');let i=0;
  const say=s=>text.push(s.replace(/\[\[\w+\]\]/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[`*]/g,''));
  const items=(at,re)=>{
@@ -28,7 +34,7 @@ function markdown(src){
    const m=L[i].match(/^( *)(?:[-]|\d+\.) (.*)$/);
    if(m&&m[1].length===at&&re.test(L[i])){let body=m[2];i++;
     while(i<L.length&&/^ +\S/.test(L[i])&&L[i].match(/^ */)[0].length>at&&!/^ *(?:-|\d+\.) /.test(L[i])&&!/^ *```/.test(L[i]))body+=' '+L[i++].trim();
-    say(body);let inner=inline(body);
+    say(body);let inner=inline(body,notes);
     const n=L[i]?.match(/^( +)(-|\d+\.) /);
     if(n&&n[1].length>at)inner+=block(n[1].length);
     li.push('<li>'+inner+'</li>');
@@ -43,23 +49,35 @@ function markdown(src){
   const l=L[i];let m;
   if(!l.trim()){i++;continue;}
   if(l==='{{map}}'){out.push(map);i++;continue;}
+  if(l==='{{releases}}'){for(const v of releases){toc.push([2,'v'+v.version,v.version]);say(v.version+'. '+v.notes);}out.push(history());i++;continue;}
   if(m=l.match(/^```(\w*)/)){const b=[];i++;while(!/^```/.test(L[i]))b.push(L[i++]);i++;
    out.push(`<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>${esc(b.join('\n'))}</code></pre></div>`);say(b.join(' '));continue;}
+  if(notes&&(m=l.match(/^#+ (.*)/))){out.push(`<h3>${inline(m[1],notes)}</h3>`);i++;continue;}
   if(m=l.match(/^(#{2,3}) (.*)/)){const h=inline(m[2]),id=slug(h),n=m[1].length;toc.push([n,id,h.replace(/<[^>]+>/g,'')]);
    out.push(`<h${n} id="${id}">${h}<a class="anchor" href="#${id}" aria-label="Link to this section">#</a></h${n}>`);say(m[2]+'.');i++;continue;}
-  if(m=l.match(/^!\[([^\]]*)\]\(([^)]+)\)(.*)$/)){const [src,dark]=m[2].split('|');
+  if(!notes&&(m=l.match(/^!\[([^\]]*)\]\(([^)]+)\)(.*)$/))){const [src,dark]=m[2].split('|');
    out.push(figure(src,dark,m[1],m[3].trim(),'../'));i++;continue;}
-  if(/^\|/.test(l)){const r=[];while(/^\|/.test(L[i]||''))r.push(L[i++].slice(1,-1).split(/(?<!\\)\|/).map(c=>c.trim()));
+  if(!notes&&/^\|/.test(l)){const r=[];while(/^\|/.test(L[i]||''))r.push(L[i++].slice(1,-1).split(/(?<!\\)\|/).map(c=>c.trim()));
    const [h,,...b]=r;for(const x of b)say(x.join('. '));
    out.push(`<div class="table" tabindex="0"><table><thead><tr>${h.map(c=>`<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${b.map(x=>`<tr>${x.map((c,k)=>`<td data-l="${esc(h[k])}">${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);continue;}
   if(/^> /.test(l)){const b=[];while(/^>/.test(L[i]||''))b.push(L[i++].replace(/^> ?/,''));say(b.join(' '));out.push(`<aside class="note">${inline(b.join(' '))}</aside>`);continue;}
-  if(/^<[a-z]/.test(l)){const b=[];while(L[i]?.trim())b.push(L[i++]);out.push(b.join('\n'));continue;}
+  if(!notes&&/^<[a-z]/.test(l)){const b=[];while(L[i]?.trim())b.push(L[i++]);out.push(b.join('\n'));continue;}
   if(/^(?:-|\d+\.) /.test(l)){out.push(block(0));continue;}
   const b=[];while(L[i]?.trim()&&!/^(?:#|```|\||> |- |\d+\. |!\[|<[a-z])/.test(L[i]))b.push(L[i++]);
-  if(!b.length)throw Error('Cannot read this line: '+l);
-  say(b.join(' '));out.push('<p>'+inline(b.join(' '))+'</p>');
+  if(!b.length){if(!notes)throw Error('Cannot read this line: '+l);b.push(L[i++]);}
+  say(b.join(' '));out.push('<p>'+inline(b.join(' '),notes)+'</p>');
  }
  return {html:out.join('\n'),toc,text:text.join(' ')};
+}
+function history(){
+ return releases.map((v,n)=>{
+  const at=`${site.repo}/releases/download/desktop-v${v.version}/`,link=(f,t,s)=>`<a href="${at}${f}">${t}</a> ${s}`;
+  const notes=markdown((v.notes||'No notes.').replace(/^( *)\* /gm,'$1- '),true).html;
+  return `<section class="release"><h2 id="v${v.version}">${v.version}<a class="anchor" href="#v${v.version}" aria-label="Link to this version">#</a></h2>
+<p>${day(v.date)}${v.preview?', preview':''}</p>
+<p>${[link(`Drydock-mac-arm64-${v.version}.dmg`,'Mac, Apple chip',mb(v.files.mac)),link(`Drydock-mac-x64-${v.version}.dmg`,'Mac, Intel chip',mb(v.files.intel)),link(`Drydock-win-x64-${v.version}.exe`,'Windows',mb(v.files.windows)),link('SHA256SUMS.txt','Checksums','')].join('<br>')}</p>
+${n?`<details><summary>What changed in ${v.version}</summary>${notes}</details>`:notes}</section>`;
+ }).join('\n');
 }
 // Width and height keep the page from jumping while a picture loads.
 function size(file){
@@ -117,9 +135,9 @@ function page({title,about,body,root,here='',kind}){
 ${body}
 <footer class="foot">
 <div class="foot-in">
-<div class="foot-brand"><img src="${root}assets/drydock.svg" width="44" height="44" alt=""><p>Drydock ${site.version} is a preview.<br>Do not use it for production systems yet.</p></div>
+<div class="foot-brand"><img src="${root}assets/drydock.svg" width="44" height="44" alt=""><p>Drydock ${site.version}, ${site.date}${newest.preview?'<br>This is a preview. Do not use it for production systems yet.':''}</p></div>
 <nav aria-label="Documentation"><h2>Documentation</h2><a href="${root}docs/install.html">Install</a><a href="${root}docs/quickstart.html">First release</a><a href="${root}docs/architecture.html">Architecture</a><a href="${root}docs/security.html">Secrets and models</a></nav>
-<nav aria-label="Project"><h2>Project</h2><a href="${site.repo}">Source code</a><a href="${site.repo}/releases">Releases</a><a href="${site.repo}/issues">Report a problem</a><a href="${root}docs/contributing.html">Work on Drydock</a></nav>
+<nav aria-label="Project"><h2>Project</h2><a href="${site.repo}">Source code</a><a href="${root}docs/releases.html">Releases</a><a href="${site.repo}/issues">Report a problem</a><a href="${root}docs/contributing.html">Work on Drydock</a></nav>
 <nav aria-label="Status"><h2>Status</h2><a href="${root}docs/roadmap.html">What works, what is next</a><a href="${root}docs/stacks.html">Tested stacks</a><a href="${root}docs/limits.html">Limits</a></nav>
 </div>
 <p class="foot-note">Product logos come from <a href="https://github.com/devicons/devicon">Devicon</a> and belong to their owners. Their use here does not mean that these companies support Drydock.</p>
@@ -135,11 +153,12 @@ ${body}
 const docs=list('src/docs').filter(f=>f.endsWith('.md')).map(f=>{
  const m=read('src/docs/'+f,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
  const d=Object.fromEntries(m[1].split('\n').map(l=>[l.slice(0,l.indexOf(':')),l.slice(l.indexOf(':')+1).trim()]));
- return {...d,name:f.replace('.md',''),order:Number(d.order),body:m[2]};
+ return {...d,name:f.replace('.md',''),order:Number(d.order),body:fill(m[2])};
 }).sort((a,b)=>groups.indexOf(a.group)-groups.indexOf(b.group)||a.order-b.order);
 for(const d of docs)if(!groups.includes(d.group))throw Error('Unknown group in '+d.name);
 const names=new Set(docs.map(d=>d.name));
-remove('docs',{recursive:true,force:true});make('docs');
+remove('dist',{recursive:true,force:true});make('dist/docs',{recursive:true});
+copy('assets','dist/assets',{recursive:true});copy('src/_headers','dist/_headers');
 const index=[];
 docs.forEach((d,n)=>{
  for(const [,u] of d.body.matchAll(/\]\(([\w-]+)\.md/g))if(!names.has(u))throw Error(d.name+' links to a missing page: '+u);
@@ -147,7 +166,7 @@ docs.forEach((d,n)=>{
  index.push({t:d.title,u:d.name+'.html',g:d.group,h:toc.map(([,id,t])=>[id,t]),s:d.summary,x:text});
  const side=groups.map(g=>`<h2>${g}</h2><ul>${docs.filter(x=>x.group===g).map(x=>`<li><a href="${x.name}.html"${x===d?' aria-current="page"':''}>${x.nav||x.title}</a></li>`).join('')}</ul>`).join('');
  const step=(x,w)=>x?`<a class="${w}" href="${x.name}.html"><small>${w==='prev'?'Before this':'Next'}</small>${x.nav||x.title}</a>`:'<span></span>';
- write('docs/'+d.name+'.html',page({title:(d.name==='index'?'Drydock documentation':d.title+' · Drydock'),about:d.summary,root:'../',here:d.name,kind:'docs',body:`<div class="docs-in${d.wide?' broad':''}">
+ write('dist/docs/'+d.name+'.html',page({title:(d.name==='index'?'Drydock documentation':d.title+' · Drydock'),about:d.summary,root:'../',here:d.name,kind:'docs',body:`<div class="docs-in${d.wide?' broad':''}">
 <aside class="side"><details open><summary>All pages</summary><nav aria-label="Documentation pages">${side}</nav></details></aside>
 <main id="main"><article><p class="where">${d.group}</p><h1>${esc(d.title)}</h1><p class="lead">${inline(d.summary)}</p>
 ${html}
@@ -155,13 +174,13 @@ ${html}
 <aside class="toc"><nav aria-label="On this page"><h2>On this page</h2>${toc.map(([l,id,t])=>`<a class="l${l}" href="#${id}">${t}</a>`).join('')}</nav></aside>
 </div>`}));
 });
-write('assets/search.js','window.DRYDOCK_SEARCH='+JSON.stringify(index)+';\n');
+write('dist/assets/search.js','window.DRYDOCK_SEARCH='+JSON.stringify(index)+';\n');
 
 // Home page
-const home=read('src/home.html','utf8').replace('{{map}}',map).replace(/\{\{state (\w+)\}\}/g,(_,k)=>chip(k)).replace(/\{\{(version|repo|here)\}\}/g,(_,k)=>site[k])
+const home=fill(read('src/home.html','utf8')).replace('{{map}}',map).replace(/\{\{state (\w+)\}\}/g,(_,k)=>chip(k))
  .replace(/\{\{shot ([\w.-]+)(?:\|([\w.-]+))?(!)? "([^"]*)"\}\}/g,(_,a,b,now,alt)=>picture(a,b,alt,'',now?'fetchpriority="high"':''))
  .replace(/\{\{marks ([^}]+)\}\}/g,(_,s)=>s.split(',').map(x=>{const [f,t]=x.trim().split('=');return `<li><img src="assets/marks/${f}.svg" width="28" height="28" alt="" loading="lazy">${t}</li>`;}).join(''));
 if(/\{\{/.test(home))throw Error('Something was not filled in: '+home.match(/\{\{.{0,60}/)[0]);
-write('index.html',page({title:'Drydock: deploy to your own server or cloud from a chat',about:'A desktop app for Mac and Windows that builds, tests and releases your app to your own Linux server or AWS account. It shows you every script first, and you approve what runs.',root:'',kind:'home',body:home}));
-write('404.html',page({title:'Page not found · Drydock',about:'This page does not exist.',root:'/drydock-dashboard/',kind:'home',body:'<main id="main" class="lost"><h1>This page does not exist</h1><p>The address may be old or mistyped. <a href="/drydock-dashboard/docs/index.html">Open the documentation</a></p></main>'}));
-console.log(docs.length+' documentation pages, 1 home page');
+write('dist/index.html',page({title:'Drydock: deploy to your own server or cloud from a chat',about:'A desktop app for Mac and Windows that builds, tests and releases your app to your own Linux server or AWS account. It shows you every script first, and you approve what runs.',root:'',kind:'home',body:home}));
+write('dist/404.html',page({title:'Page not found · Drydock',about:'This page does not exist.',root:'/',kind:'home',body:'<main id="main" class="lost"><h1>This page does not exist</h1><p>The address may be old or mistyped. <a href="/docs/index.html">Open the documentation</a></p></main>'}));
+console.log(docs.length+' documentation pages and the home page, Drydock '+site.version);

@@ -7,7 +7,7 @@ summary: Drydock is a desktop app that builds, tests and releases your app to yo
 ---
 Most small teams deploy with a mix of scripts, notes and memory. Drydock turns that into one conversation. You paste a link to your code or say what you need. Drydock works out the steps, writes the scripts and config, and shows each one before it runs.
 
-> Version 0.3.0 is a preview. Do not use it for production systems yet. The [roadmap](roadmap.md) says exactly what has run for real and what has not.
+> {{#preview}}Version {{version}} is a preview. Do not use it for production systems yet. {{/preview}}The [roadmap](roadmap.md) says exactly what has run for real and what has not.
 
 ## What it does
 

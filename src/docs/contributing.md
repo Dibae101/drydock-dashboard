@@ -45,4 +45,4 @@ This runs the Go tests and the tests of the window. Tests that need a live model
 
 ## Improve this website
 
-The site has its own repository, [drydock-dashboard](https://github.com/Dibae101/drydock-dashboard). The pages are Markdown files in `src/docs`. Build them with `node build.mjs`. There is nothing to install.
+The site has its own repository, [drydock-dashboard](https://github.com/Dibae101/drydock-dashboard). The pages are Markdown files in `src/docs`. Build them with `node build.mjs`. There is nothing to install. The version, the downloads and the release list come from GitHub by themselves.

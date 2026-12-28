@@ -7,8 +7,8 @@ summary: What Drydock cannot do yet, and what to try when something stops.
 ---
 ## Limits
 
-- Version 0.3.0 is a preview. Do not use it for production systems yet.
-- Each release goes to one server. There is no load balancing between several servers.
+{{#preview}}- Version {{version}} is a preview. Do not use it for production systems yet.
+{{/preview}}- Each release goes to one server. There is no load balancing between several servers.
 - Several apps in one repository are separate projects, not one release.
 - Automatic installation of Docker needs Ubuntu 22.04 or newer and `sudo` without a password.
 - Lambda packages can be up to 250 MB unpacked. Apps that keep data in local files need a server.

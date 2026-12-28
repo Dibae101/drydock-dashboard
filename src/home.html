@@ -121,11 +121,11 @@
 <div class="wrap">
 <h2>Try it</h2>
 <div class="get">
-<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-arm64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac, Apple chip</b><span>DMG, 133 MB</span></a>
-<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-x64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac, Intel chip</b><span>DMG, 138 MB</span></a>
-<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-win-x64-{{version}}.exe"><img src="assets/marks/windows11.svg" width="34" height="34" alt=""><b>Windows, 64-bit</b><span>EXE, 137 MB</span></a>
+<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-arm64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac, Apple chip</b><span>DMG, {{mac}}</span></a>
+<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-x64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac, Intel chip</b><span>DMG, {{intel}}</span></a>
+<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-win-x64-{{version}}.exe"><img src="assets/marks/windows11.svg" width="34" height="34" alt=""><b>Windows, 64-bit</b><span>EXE, {{windows}}</span></a>
 </div>
-<p class="sub">{{version}} is a preview, and the installers are not signed yet, so your system may warn you. <a href="docs/install.html">Check your download and install it</a>. To run it from source you need Go 1.25:</p>
+<p class="sub">{{version}} is from {{date}}. {{#preview}}It is a preview. {{/preview}}The installers are not signed yet, so your system may warn you. <a href="docs/releases.html">See what changed</a>, then <a href="docs/install.html">check your download and install it</a>. To run it from source you need Go 1.25:</p>
 <div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>git clone {{repo}}.git
 cd drydock
 go run ./cmd/drydock serve</code></pre></div>

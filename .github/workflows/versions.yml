@@ -1,0 +1,43 @@
+name: Show the newest Drydock
+# Twice an hour: has Drydock published, changed or withdrawn a release?
+# If so, the list in src/releases.json changes on main, and Cloudflare Pages
+# publishes the site again. It needs no secret. To run it at once:
+# Actions, "Show the newest Drydock", "Run workflow".
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [update.mjs, .github/workflows/versions.yml]
+permissions:
+  contents: write
+concurrency:
+  group: versions
+jobs:
+  update:
+    if: github.repository == 'Dibae101/drydock-dashboard' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Ask GitHub for the releases
+        id: news
+        run: node update.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Build the site and check its downloads
+        if: steps.news.outputs.message
+        run: node build.mjs && node check.mjs --online
+      - name: Save the new list on main
+        if: steps.news.outputs.message
+        env:
+          MESSAGE: ${{ steps.news.outputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$MESSAGE" -- src/releases.json
+          git pull --rebase origin main
+          git push origin main
