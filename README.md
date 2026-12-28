@@ -31,7 +31,7 @@ Then open `dist/index.html` in a browser.
 
 Each documentation page starts with its title, group, order and summary. `[[works]]`, `[[lab]]` and `[[next]]` become the marks for "Works today", "In development" and "Planned". Use "Works today" only for things that ran for real. `{{version}}` and `{{date}}` become those of the newest release.
 
-`node check.mjs` looks for broken links in the finished site.
+`node check.mjs` looks for broken links in the finished site. The live site names the commit it was built from in `/version.txt`.
 
 ## Publish it with Cloudflare
 

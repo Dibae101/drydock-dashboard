@@ -174,6 +174,8 @@ ${html}
 <aside class="toc"><nav aria-label="On this page"><h2>On this page</h2>${toc.map(([l,id,t])=>`<a class="l${l}" href="#${id}">${t}</a>`).join('')}</nav></aside>
 </div>`}));
 });
+// Which commit is online. Cloudflare and GitHub set these while they build.
+write('dist/version.txt',(process.env.WORKERS_CI_COMMIT_SHA||process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||'built here')+'\n');
 write('dist/assets/search.js','window.DRYDOCK_SEARCH='+JSON.stringify(index)+';\n');
 
 // Home page
