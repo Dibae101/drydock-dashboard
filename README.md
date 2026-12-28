@@ -31,18 +31,13 @@ Each documentation page starts with its title, group, order and summary. `[[work
 
 `node check.mjs` looks for broken links in the finished site.
 
-## Publish it with Cloudflare Pages
+## Publish it with Cloudflare
 
-In the Cloudflare dashboard open **Workers & Pages**, then **Create application**. Follow the link to Cloudflare Pages at the bottom, choose **Import an existing Git repository**, and select this one. Then enter:
+In the Cloudflare dashboard open **Workers & Pages**, then **Create application**, and import this repository. Keep the name `drydock-dashboard` and the deploy command `npx wrangler deploy`, and leave the build command empty. `wrangler.jsonc` tells Cloudflare the rest.
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | `node build.mjs` |
-| Build output directory | `dist` |
+From then on, Cloudflare publishes each push to `main`.
 
-From then on, Cloudflare publishes each push to `main` and makes a private preview address for each pull request.
+Cloudflare Pages works too. It ignores `wrangler.jsonc`, so enter the build command `node build.mjs` and the output directory `dist` there.
 
 ## New versions of Drydock
 

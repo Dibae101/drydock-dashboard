@@ -1,6 +1,6 @@
 name: Check the site
 # Builds every push and pull request and looks for broken links.
-# Cloudflare Pages publishes main by itself.
+# Cloudflare publishes main by itself.
 on:
   push:
     branches: [main]
