@@ -1,5 +1,17 @@
 [
  {
+  "version": "0.3.0",
+  "date": "2026-12-27",
+  "preview": true,
+  "files": {
+   "mac": 133003151,
+   "intel": 137698460,
+   "windows": 136828786,
+   "sums": 464
+  },
+  "notes": "## Run your app in your own AWS account\n\nChoose AWS, and Drydock shows the ways your app can run there, each with its price a month, and marks the one that fits best. You read AWS's own list of changes before anything is made.\n\n**Ways to run in AWS**\n- A small server that Drydock makes, containers on Fargate, a website, a Lambda function, Kubernetes on EKS, or any service from a template.\n- AWS builds the image, not your computer.\n- Drydock signs in with a user of its own that reaches only what Drydock made. It asks for more rights only when you choose something that needs them.\n- New AWS accounts often can't use CodeBuild, CloudFront or load balancers yet. Drydock tries them before the first build and offers a way that works.\n- The **Costs** page shows what each app costs, sets a budget alert and finds what is left over after you delete something.\n- Jenkins can deliver new commits to containers and Kubernetes, on a server that Drydock makes or on your own.\n\n**Your apps on servers**\n- Deploy on push, with a preview for each pull request.\n- Releases, rollbacks and restarts without a failed request for web apps.\n- Backups away from the server, and restores from the app.\n- A safety check for servers, with fixes you approve one by one.\n- Bring in apps that already run, and run jobs on a schedule.\n- Checks every minute, with messages to Slack, Discord, Teams, ntfy or a webhook.\n\n**Desktop apps**\n- Build Mac, Windows and Linux installers through GitHub Actions, and check that they open.\n\n**Before you rely on it**\n\nThis is a preview. Do not use it for production systems yet.\n- Run in a real AWS account: a small server, a Lambda function, a website with the simple address, and private containers with an update. Not yet run there: containers with a public address or a database, load balancers, CloudFront, Jenkins delivery and Kubernetes. Those were tested against a stand-in for AWS.\n- Google Cloud Run and Azure Container Apps were only tested against a stand-in.\n- Messages to real Slack, Discord and Teams channels, and a public domain with HTTPS, have not been tested.\n- Prices are list prices for us-east-1. They are estimates and not your bill.\n\nPackages are unsigned and unnotarized. Verify your download against SHA256SUMS.txt and install manually."
+ },
+ {
   "version": "0.2.0",
   "date": "2026-12-26",
   "preview": true,
