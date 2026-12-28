@@ -106,17 +106,5 @@
    "sums": 464
   },
   "notes": "Desktop preview for Apple silicon and Intel Macs, and Windows x64. Packages are not notarized or publisher-signed. Install manually; the update check does not replace the running app."
- },
- {
-  "version": "0.1.0",
-  "date": "2026-12-21",
-  "preview": true,
-  "files": {
-   "mac": 126463446,
-   "intel": 130903257,
-   "windows": 126571224,
-   "sums": 464
-  },
-  "notes": "Desktop preview for Apple silicon and Intel Macs, and Windows x64. Packages are not notarized or publisher-signed. Install manually; the update check does not replace the running app."
  }
 ]

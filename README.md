@@ -6,6 +6,8 @@ The website and documentation of [Drydock](https://github.com/Dibae101/drydock),
 
 ![Drydock asks for approval of a script and marks its risky lines](assets/shots/approve-light.webp)
 
+The site is at **https://drydock-dashboard.getdrydock.workers.dev**.
+
 ## Look at it
 
 You need Node.js. There is nothing to install.

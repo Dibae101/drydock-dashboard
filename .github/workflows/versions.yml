@@ -1,6 +1,6 @@
 name: Show the newest Drydock
 # Twice an hour: has Drydock published, changed or withdrawn a release?
-# If so, the list in src/releases.json changes on main, and Cloudflare Pages
+# If so, the list in src/releases.json changes on main, and Cloudflare
 # publishes the site again. It needs no secret. To run it at once:
 # Actions, "Show the newest Drydock", "Run workflow".
 on:
