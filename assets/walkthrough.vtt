@@ -1,0 +1,171 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.200
+Let's deploy Portside, a
+little ferry timetable,
+
+00:00:04.200 --> 00:00:06.300
+to a Linux server with Drydock.
+
+00:00:06.800 --> 00:00:10.100
+Click Import project,
+then choose ZIP file.
+
+00:00:10.700 --> 00:00:14.500
+Select the Portside archive
+and click Import ZIP.
+
+00:00:15.300 --> 00:00:19.400
+Drydock recognizes a static
+website. Let's check the files.
+
+00:00:20.000 --> 00:00:21.900
+There's our style sheet,
+
+00:00:21.900 --> 00:00:25.200
+and here's the page that
+lists the departures.
+
+00:00:26.000 --> 00:00:29.800
+Back in the workflow,
+click Connect a server.
+
+00:00:30.300 --> 00:00:34.900
+Enter the server address, your username,
+and the path to your private key.
+
+00:00:34.900 --> 00:00:36.500
+The key stays on your computer.
+
+00:00:37.200 --> 00:00:40.900
+Our test server uses a custom SSH port,
+
+00:00:40.900 --> 00:00:42.800
+so I'll change it under More options.
+
+00:00:43.400 --> 00:00:45.200
+Click Check server.
+
+00:00:45.200 --> 00:00:49.700
+Compare this fingerprint with
+the one in your server console.
+
+00:00:50.400 --> 00:00:54.700
+Only click to connect if
+the two fingerprints match.
+
+00:00:56.000 --> 00:00:58.350
+Check the destination
+and the environment.
+
+00:00:58.350 --> 00:01:00.100
+We're deploying to staging.
+
+00:01:00.600 --> 00:01:04.250
+Review files lets you inspect
+the plan before you approve it.
+
+00:01:04.900 --> 00:01:06.540
+Click Start build.
+
+00:01:06.540 --> 00:01:10.400
+Drydock packages our files into
+a Docker image on the server.
+
+00:01:11.100 --> 00:01:16.100
+When the build is verified,
+click Start rehearsal.
+
+00:01:16.600 --> 00:01:21.800
+Drydock starts a temporary copy and
+checks that the homepage responds.
+
+00:01:22.250 --> 00:01:25.000
+Look for HTTP 200.
+
+00:01:25.000 --> 00:01:27.700
+That means the page loaded successfully.
+
+00:01:28.100 --> 00:01:30.100
+Now click Release to staging.
+
+00:01:30.100 --> 00:01:32.400
+This puts the tested image into service.
+
+00:01:33.250 --> 00:01:37.850
+Once all six steps are
+verified, open Status.
+
+00:01:38.600 --> 00:01:42.500
+Here you can check the running
+version and inspect its logs.
+
+00:01:43.300 --> 00:01:47.600
+Let's open Portside and try the
+9:00 sailing to Juniper Island.
+
+00:01:48.200 --> 00:01:49.950
+There's our ferry, the Osprey.
+
+00:01:49.950 --> 00:01:52.400
+Boarding closes at 8:55.
+
+00:01:53.450 --> 00:01:55.600
+For a private GitHub project,
+
+00:01:55.600 --> 00:01:58.300
+choose Connect repository
+and paste the link.
+
+00:01:58.800 --> 00:02:02.400
+Drydock uses your existing Git sign-in.
+
+00:02:03.000 --> 00:02:08.400
+Or open Private repository access
+and use a fine-grained token.
+
+00:02:08.800 --> 00:02:13.000
+Limit it to this repository and give
+it read-only access to contents.
+
+00:02:14.300 --> 00:02:19.800
+For AWS, import the same site
+with its CloudFormation template.
+
+00:02:20.200 --> 00:02:22.800
+Click Set up AWS.
+
+00:02:22.800 --> 00:02:24.700
+Drydock checks your saved sign-in.
+
+00:02:25.000 --> 00:02:27.700
+Check the region and permissions.
+
+00:02:27.700 --> 00:02:30.800
+This account has access
+through a different policy.
+
+00:02:31.200 --> 00:02:36.000
+Choose Any AWS service to use
+the template in the project.
+
+00:02:36.350 --> 00:02:40.200
+Click Package for AWS to
+prepare the deployment.
+
+00:02:40.600 --> 00:02:42.150
+Review the changes.
+
+00:02:42.150 --> 00:02:46.800
+Our template adds an API, a
+method, and a deployment.
+
+00:02:47.150 --> 00:02:50.000
+Click Release to staging.
+
+00:02:50.000 --> 00:02:53.300
+When the checks pass, click Open app.
+
+00:02:53.800 --> 00:02:58.850
+Here's Portside on AWS, with the
+same departures we tested on Linux.

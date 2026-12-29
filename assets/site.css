@@ -154,11 +154,20 @@ p:has(>.more){margin:22px 0 -14px}.more{display:inline-block;font-weight:650;pad
 .viewer .icon{font-size:24px}
 #demo{width:min(1100px,95vw);max-height:94dvh;margin:auto}
 #demo form{justify-content:space-between;padding:5px 10px 5px 18px}
-#demo button{font-size:24px}
-#demo video{display:block;background:#0c1626;width:100%;height:auto;max-height:calc(90dvh - 114px)}
+#demo .icon{font-size:24px}
+#demo .chapters{display:flex;gap:4px 18px;flex-wrap:wrap;padding:10px 20px 0}
+#demo .chapters button{padding:5px 0;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+#demo .chapters span{color:var(--link);font-variant-numeric:tabular-nums;font-weight:650}
+#demo .chapters button:hover{text-decoration:underline}
+#demo details p{max-width:76ch;margin:14px 0;line-height:1.6}
+@media(max-width:600px){
+ #demo .chapters{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding-inline:14px}
+ #demo .chapters button{display:flex;flex-direction:column;align-items:start;text-align:left;line-height:1.4}
+ #demo form b{font-size:14px}
+}
+#demo video{display:block;background:#0c1626;width:100%;height:auto;max-height:max(180px,calc(90dvh - 164px))}
 #demo details{padding:10px 20px;font-size:16px}
 #demo summary{cursor:pointer;color:var(--link);font-weight:650}
-#demo li+li{margin-top:6px}
 body:has(dialog[open]){overflow:hidden}
 
 .g{stroke:var(--gold)}.b{stroke:var(--blue)}.r{stroke:var(--red)}

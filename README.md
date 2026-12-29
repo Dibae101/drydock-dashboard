@@ -35,7 +35,9 @@ Each documentation page starts with its title, group, order and summary. `[[work
 
 ## Publish it with Cloudflare
 
-In the Cloudflare dashboard open **Workers & Pages** and select **drydock-dashboard → Settings → Build**. Connect `Dibae101/drydock-dashboard` on branch `main` with automatic production builds enabled. Set the build command to `node build.mjs` and the deploy command to `npx wrangler deploy`. Keep the root at the repository root.
+In the Cloudflare dashboard open **Workers & Pages** and select **drydock-dashboard → Settings → Builds**. Connect `Dibae101/drydock-dashboard` on branch `main` with automatic production builds enabled. Set the build command to `node build.mjs` and the deploy command to `npx wrangler deploy`. Keep the root at the repository root.
+
+If Cloudflare reports a disconnected Git account, use **Manage** to grant the Cloudflare Workers & Pages GitHub app access to `Dibae101/drydock-dashboard`. Reconnect that repository on the existing Worker if the warning persists. Keep both custom domains. On the next push, match the commit under **Deployments** to the new `main` commit. See [Workers Builds Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/).
 
 Cloudflare Workers Builds publishes each push to `main`. The Worker serves the static site and streams verified public release assets under `/downloads/`. A static-only server can preview the pages, but the download handler needs Workers. Use `npx wrangler dev` to exercise it locally.
 
@@ -64,7 +66,13 @@ If publishing fails, fix the reported error and rerun the private job. It can fi
 
 ## About the pictures
 
-They show the real app during its tests on 26 and 27 December 2026, versions 0.2.0 and 0.3.0. The server in the approval picture and the project "Orders API" are samples. The address `203.0.113.10` is reserved for examples. The 46-second silent MP4 in `assets/walkthrough.mp4` uses these example screens with on-screen instructions. The player includes a text walkthrough.
+They show the real app during its tests on 26 and 27 December 2026, versions 0.2.0 and 0.3.0. The server in the approval picture and the project "Orders API" are samples. The address `203.0.113.10` is reserved for examples.
+
+## Deployment guide
+
+The three-minute [walkthrough](assets/walkthrough.mp4) follows Portside through an SSH deployment to a disposable Linux server and an AWS CloudFormation deployment in us-east-1. The private GitHub chapter demonstrates the access dialog with an example URL. The video includes generated narration and original background music. The [English captions](assets/walkthrough.vtt) also supply the transcript. Keep the chapter times in `build.mjs` aligned with the video.
+
+The [Linux ZIP](assets/portside.zip) contains the HTML and CSS. The [AWS ZIP](assets/portside-aws.zip) adds a template with a self-contained copy of the timetable served by API Gateway. Editing the HTML alone won't update the embedded response. Deploying creates a public endpoint and may incur charges. Remove the demo stack after testing and check for leftover packages in Drydock's regional artifact bucket. Keep shared resources that other projects use.
 
 ## Credits
 

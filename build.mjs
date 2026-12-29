@@ -14,6 +14,25 @@ const flags={preview:newest.preview,ready:!!newest.sha256,pending:!newest.sha256
 const fill=s=>s.replace(/\{\{#(ready|pending|preview)\}\}([\s\S]*?)\{\{\/\1\}\}/g,(_,k,t)=>flags[k]?t:'').replace(/\{\{(\w+)\}\}/g,(all,k)=>site[k]??all);
 const groups=['Start here','Deploy','Run','Trust','Project'];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// Each chapter uses the captions for its transcript, so the wording stays in sync.
+const chapters=[
+ [0,'Import Portside'],[26,'Connect a Linux server'],[56,'Build and rehearse'],
+ [88,'Release and verify'],[113.3,'Private GitHub access'],[134,'Deploy to AWS']
+];
+const captions=read('assets/walkthrough.vtt','utf8').trim().split(/\r?\n\r?\n/).slice(1).map(cue=>{
+ const [timing,...lines]=cue.split(/\r?\n/);
+ const [h,m,s]=timing.split(' ')[0].split(':').map(Number);
+ return {start:h*3600+m*60+s,text:esc(lines.join(' '))};
+});
+const chapterButtons=chapters.map(([start,title])=>{
+ const time=Math.floor(start/60)+':'+String(Math.floor(start%60)).padStart(2,'0');
+ return `<button type="button" data-seek="${start}"><span>${time}</span> ${title}</button>`;
+}).join('\n');
+const transcript=chapters.map(([start,title],i)=>{
+ const end=chapters[i+1]?.[0]??Infinity;
+ const text=captions.filter(c=>c.start>=start&&c.start<end).map(c=>c.text).join(' ');
+ return `<p><strong>${title}</strong><br>${text}</p>`;
+}).join('\n');
 const slug=s=>s.toLowerCase().replace(/<[^>]+>|&\w+;/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const states={works:'Works today',lab:'In development',next:'Planned'};
 const chip=k=>`<span class="state" data-state="${k}"><i></i>${states[k]}</span>`;
@@ -134,7 +153,7 @@ function page({title,about,body,root,here='',kind}){
 <div class="tools">
 <button type="button" id="search-open" class="search" aria-label="Search documentation" aria-haspopup="dialog">${icons.search}<span>Search</span><kbd>/</kbd></button>
 <button type="button" id="theme" class="icon" aria-label="Switch between light and dark">${icons.theme}</button>
-<a class="watch" href="${root}assets/walkthrough.mp4" aria-label="Watch the 46-second Drydock walkthrough">${icons.play}<span>Watch demo</span></a>
+<a class="watch" href="${root}assets/walkthrough.mp4" aria-label="Watch the three-minute Drydock deployment guide">${icons.play}<span>Watch demo</span></a>
 <button type="button" id="menu" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav">${icons.menu}</button>
 </div>
 </header>
@@ -149,17 +168,17 @@ ${body}
 </footer>
 <dialog id="search" aria-label="Search the documentation"><form method="dialog"><input id="search-text" type="search" aria-label="Search the documentation" placeholder="Search the documentation" autocomplete="off" aria-controls="search-list"><button class="icon" aria-label="Close">Esc</button></form><ol id="search-list"></ol></dialog>
 <dialog id="demo" aria-labelledby="demo-title">
-<form method="dialog"><b id="demo-title">Drydock walkthrough · 0:46</b><button class="icon" aria-label="Close video">×</button></form>
-<video controls playsinline preload="none" width="1600" height="900" src="${root}assets/walkthrough.mp4" aria-label="Drydock walkthrough with on-screen instructions"></video>
-<details><summary>Read the walkthrough</summary>
-<ol>
-<li>Choose <strong>Git repository</strong> and paste your project link. You can also open a folder or ZIP.</li>
-<li>Select <strong>Connect a server</strong> for Linux over SSH, or <strong>Set up AWS</strong> for your own account.</li>
-<li>Review the target and commands before approving. In the example, Drydock flags a file deletion and a firewall change.</li>
-<li>Confirm the rehearsal passed its health check before releasing to staging.</li>
-<li>If the check fails, visitors keep the working version. Choose <strong>Explain it</strong> to investigate the log.</li>
-<li>Check the response time in <strong>Status</strong>. Choose <strong>Roll back</strong> to restore the previous version.</li>
-</ol></details>
+<form method="dialog"><b id="demo-title">Deploy Portside with Drydock · 3:00</b><button class="icon" aria-label="Close video">×</button></form>
+<video controls playsinline preload="none" width="1440" height="810" src="${root}assets/walkthrough.mp4" aria-label="Deploy Portside to Linux and AWS with Drydock">
+<track kind="captions" srclang="en" label="English" src="${root}assets/walkthrough.vtt">
+</video>
+<div class="chapters" role="group" aria-label="Jump to a chapter">
+${chapterButtons}
+</div>
+<details><summary>Transcript and demo files</summary>
+<p>Follow along with the <a href="${root}assets/portside.zip" download>Linux project</a> or <a href="${root}assets/portside-aws.zip" download>AWS project</a>. The AWS template serves a fixed copy of the timetable at a public URL. AWS usage can incur charges. Remove the demo resources when you finish.</p>
+${transcript}
+</details>
 </dialog>
 <script src="${root}assets/search.js" defer></script>
 <script src="${root}assets/site.js" defer></script>

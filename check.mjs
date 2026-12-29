@@ -27,6 +27,7 @@ const {version,files,sha256}=JSON.parse(read('src/releases.json','utf8'))[0];
 for(const [page,html] of Object.entries(text)){
  if(/href="https:\/\/github\.com\/Dibae101\/drydock(?:["/#?]|\.git)/i.test(html))bad.push(page+': private GitHub link');
  if(!html.includes('assets/walkthrough.mp4'))bad.push(page+': missing walkthrough');
+ if(!/<track kind="captions"[^>]+walkthrough\.vtt"/.test(html))bad.push(page+': missing walkthrough captions');
 }
 for(const page of ['index.html','docs/install.html','docs/releases.html']){
  for(const key of Object.keys(names(version))){

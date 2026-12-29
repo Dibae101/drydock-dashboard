@@ -1,6 +1,6 @@
 // Only serve verified desktop files. Requests to GitHub carry no browser credentials.
 import releases from './src/releases.json' with {type:'json'};
-import {names,upstream,manifest} from './installers.mjs';
+import {names,upstream,manifest,publicSums} from './installers.mjs';
 
 export async function download(request,history=releases,send=fetch){
  const fail=(status,message)=>new Response(message,{status,headers:{'Cache-Control':'no-store'}});
@@ -28,6 +28,19 @@ export async function download(request,history=releases,send=fetch){
   if(!/^bytes=(?:\d+-\d*|-\d+)$/.test(range))return fail(416,'Invalid range.');
   headers.Range=range;
  }
+ const out=new Headers({
+  'Content-Disposition':'attachment; filename="'+expected[key]+'"',
+  'Cache-Control':tag==='latest'?'no-store':'public, max-age=3600',
+  'X-Content-Type-Options':'nosniff'
+ });
+ // The publisher already verified each digest. Keep this small text attachment
+ // identical to the manifest, independent of upstream compression or redirects.
+ if(key==='sums'){
+  const info=manifest(release);
+  out.set('Content-Type','text/plain; charset=utf-8');
+  out.set('Content-Length',String(info.files.sums));
+  return new Response(request.method==='HEAD'?null:publicSums(version,info.sha256),{headers:out});
+ }
  let response;
  try{
   response=await send(upstream(version,key),{method:request.method,headers,redirect:'follow'});
@@ -41,21 +54,53 @@ export async function download(request,history=releases,send=fetch){
   await response.body?.cancel();
   return fail(response.status===416?416:502,'Download unavailable. Please retry.');
  }
- const out=new Headers({
-  'Content-Type':key==='sums'?'text/plain; charset=utf-8':'application/octet-stream',
-  'Content-Disposition':'attachment; filename="'+expected[key]+'"',
-  'Cache-Control':tag==='latest'?'no-store':'public, max-age=3600',
-  'X-Content-Type-Options':'nosniff','Accept-Ranges':'bytes'
- });
+ out.set('Content-Type','application/octet-stream');
+ out.set('Accept-Ranges','bytes');
  if(partial)out.set('Content-Range',contentRange);
  if(length)out.set('Content-Length',length);
  // A DMG can exceed the Worker memory limit. Forward the stream untouched.
  return new Response(request.method==='HEAD'?null:response.body,{status:response.status,headers:out});
 }
 
+// Some static asset responses ignore Range. Chrome needs a 206 to seek to a
+// chapter while the video is loading. Only the bundled MP4 takes this path.
+async function walkthrough(request,assets){
+ const response=await assets.fetch(request);
+ if(request.method!=='GET'||response.status!==200)return response;
+ const headers=new Headers(response.headers);
+ headers.set('Accept-Ranges','bytes');
+ const range=/^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range')||'');
+ const validator=request.headers.get('if-range');
+ if(!range||(!range[1]&&!range[2])||(validator&&validator!==headers.get('etag'))){
+  return new Response(response.body,{headers});
+ }
+ // ASSETS can omit Content-Length. Keep a single copy of the small, immutable
+ // video per Worker isolate, and discard it when the asset's ETag changes.
+ const etag=headers.get('etag');
+ let video;
+ if(etag&&preview?.etag===etag){
+  await response.body.cancel();
+  video=preview.video;
+ }else{
+  video=await response.blob();
+  if(etag)preview={etag,video};
+ }
+ const size=video.size;
+ const start=range[1]?Number(range[1]):Math.max(0,size-Number(range[2]));
+ const end=range[1]&&range[2]?Math.min(size-1,Number(range[2])):size-1;
+ if(start>end){
+  return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+ }
+ headers.set('Content-Range',`bytes ${start}-${end}/${size}`);
+ headers.set('Content-Length',String(end-start+1));
+ return new Response(video.slice(start,end+1),{status:206,headers});
+}
+let preview;
+
 export default {
  fetch(request,env){
   const {hostname,pathname}=new URL(request.url);
+  if(pathname==='/assets/walkthrough.mp4')return walkthrough(request,env.ASSETS);
   const alias=hostname==='downloads.godrydock.com'&&/^\/(?:v\d|latest[./])/.test(pathname);
   return alias||pathname.startsWith('/downloads/')?download(request):env.ASSETS.fetch(request);
  }

@@ -36,6 +36,12 @@ $('.watch').addEventListener('click',e=>{
 });
 demo.addEventListener('click',e=>{if(e.target===demo)demo.close();});
 demo.addEventListener('close',()=>video.pause());
+for(const chapter of $$('[data-seek]',demo))chapter.addEventListener('click',()=>{
+ video.currentTime=Number(chapter.dataset.seek);
+ video.play().catch(()=>{});
+ video.focus({preventScroll:true});
+ demo.scrollTop=0;
+});
 
 // Copy buttons
 for(const b of $$('.copy'))b.addEventListener('click',async()=>{
