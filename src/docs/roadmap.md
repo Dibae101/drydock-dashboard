@@ -93,4 +93,4 @@ summary: The state of every part, with the evidence behind it. There are no date
 4. Sign the installers.
 5. Release to several servers behind one load balancer.
 
-The [plan in the repository](https://github.com/Dibae101/drydock/blob/main/docs/plan.md) holds the details behind each line.
+See the [release history](releases.md) for published desktop versions.

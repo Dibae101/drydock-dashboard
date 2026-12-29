@@ -2,11 +2,11 @@
 
 # drydock-dashboard
 
-The website and documentation of [Drydock](https://github.com/Dibae101/drydock), a desktop app that deploys to your own server or cloud from a chat.
+The website and documentation of [Drydock](https://godrydock.com), a desktop app that deploys to your own server or cloud from a chat.
 
 ![Drydock asks for approval of a script and marks its risky lines](assets/shots/approve-light.webp)
 
-The site is at **https://drydock-dashboard.getdrydock.workers.dev**.
+Visit [GoDrydock](https://godrydock.com) or [watch the product walkthrough](https://godrydock.com/assets/walkthrough.mp4).
 
 ## Look at it
 
@@ -37,26 +37,34 @@ Each documentation page starts with its title, group, order and summary. `[[work
 
 In the Cloudflare dashboard open **Workers & Pages**, then **Create application**, and import this repository. Keep the name `drydock-dashboard` and the deploy command `npx wrangler deploy`, and leave the build command empty. `wrangler.jsonc` tells Cloudflare the rest.
 
-From then on, Cloudflare publishes each push to `main`.
-
-Cloudflare Pages works too. It ignores `wrangler.jsonc`, so enter the build command `node build.mjs` and the output directory `dist` there.
+Cloudflare Workers Builds publishes each push to `main`. The Worker serves the static site and streams verified public release assets under `/downloads/`. A static-only server can preview the pages, but the download handler needs Workers. Use `npx wrangler dev` to exercise it locally.
 
 ## New versions of Drydock
 
-The workflow **Show the newest Drydock** looks at the [releases of Drydock](https://github.com/Dibae101/drydock/releases) twice an hour. When something changed, it updates `src/releases.json` on `main`, and Cloudflare publishes the site again. This changes the version, date, sizes, download links, checksum commands and the release list.
+1. The private desktop workflow builds Windows x64, Mac Apple silicon and Mac Intel installers. Its **Publish Drydock installers** workflow selects the newest complete published `desktop-vX.Y.Z`, including previews. It verifies each SHA-256 hash and creates a draft release in this dashboard repository. The draft becomes public after GitHub's asset digests match. Only the three installers and a filtered checksum file are uploaded.
+2. Store `DASHBOARD_RELEASE_TOKEN` in the **private desktop repository's Actions secrets**. Use a fine-grained token limited to this dashboard repository with Contents read and write. Renew it before expiration. The dashboard and the Worker need no credentials for the private repository.
+3. A published mirror release starts **Show the newest Drydock** here. The workflow also checks twice an hour and supports manual runs. It verifies public asset metadata and checksums, then builds, checks and commits `src/releases.json` on main. This triggers the existing Cloudflare build. A version without mirrored assets remains in history without download links. Add public notes to the dashboard separately. Private release bodies stay private.
+4. After deployment, check the live endpoints with `node check.mjs --live`. To test the public mirror before deployment, use `node check.mjs --online`. Run `node --test tests/*.test.mjs` to exercise the update and download logic offline.
 
-- It waits until a release has all three installers and `SHA256SUMS.txt`.
-- It checks that the downloads exist before it saves anything.
-- When a release is no longer marked as a preview on GitHub, the warning about previews disappears.
-- To run it at once: **Actions**, then **Show the newest Drydock**, then **Run workflow**.
+Stable URLs for sharing always select the latest verified release, including previews.
 
-GitHub turns off timed workflows after 60 days without any change in a public repository. A button on the **Actions** page turns them on again.
+| File | URL |
+| --- | --- |
+| Windows x64 | https://godrydock.com/downloads/latest/windows |
+| Mac Apple silicon | https://godrydock.com/downloads/latest/mac |
+| Mac Intel | https://godrydock.com/downloads/latest/intel |
+| SHA-256 checksums | https://godrydock.com/downloads/latest/sums |
+| Release metadata | https://godrydock.com/downloads/latest.json |
 
-The roadmap, the tested stacks and the pictures stay as they are. A person changes those.
+The same Worker also supports `https://downloads.godrydock.com/latest/windows` and the other paths without the `/downloads` prefix once the downloads hostname is connected in **Settings → Domains & Routes → Add → Custom Domain**. Cloudflare provisions the DNS record. No storage bucket or second Worker is required.
+
+The site links to versioned paths to keep installers and hashes together. The Worker follows GitHub redirects internally, forwards range requests and never passes browser credentials upstream. Installer names and hashes are restricted to the checked-in list. Keep the download contract in `installers.mjs` aligned with `scripts/installers.mjs` in the desktop repo.
+
+If publishing fails, fix the reported error and rerun the private job. It can finish an incomplete draft. If a file needs changing, publish a new version. To withdraw a public build, remove the dashboard release and run **Show the newest Drydock**. Removing only the private release does not revoke the public copy. A release that remains eligible in the private repository can be mirrored again.
 
 ## About the pictures
 
-They show the real app during its tests on 26 and 27 December 2026, versions 0.2.0 and 0.3.0. The server in the approval picture and the project "Orders API" are samples. The address `203.0.113.10` is reserved for examples.
+They show the real app during its tests on 26 and 27 December 2026, versions 0.2.0 and 0.3.0. The server in the approval picture and the project "Orders API" are samples. The address `203.0.113.10` is reserved for examples. The 46-second silent MP4 in `assets/walkthrough.mp4` uses these example screens with on-screen instructions. The player includes a text walkthrough.
 
 ## Credits
 

@@ -129,18 +129,13 @@
 <div class="wrap">
 <h2>Download Drydock</h2>
 <p class="sub">Released {{date}}. {{#preview}}<strong>This preview is for testing only.</strong> {{/preview}}These installers are unsigned. <a href="docs/install.html#mac-and-windows">Verify your download</a> before installing.</p>
-<div class="get">
-<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-arm64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac · Apple silicon</b><span>DMG · {{mac}}</span></a>
-<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-x64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac · Intel</b><span>DMG · {{intel}}</span></a>
-<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-win-x64-{{version}}.exe"><img src="assets/marks/windows11.svg" width="34" height="34" alt=""><b>Windows · x64</b><span>EXE · {{windows}}</span></a>
+{{#ready}}<div class="get">
+<a href="{{downloads}}/Drydock-mac-arm64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac · Apple silicon</b><span>DMG · {{mac}}</span></a>
+<a href="{{downloads}}/Drydock-mac-x64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac · Intel</b><span>DMG · {{intel}}</span></a>
+<a href="{{downloads}}/Drydock-win-x64-{{version}}.exe"><img src="assets/marks/windows11.svg" width="34" height="34" alt=""><b>Windows · x64</b><span>EXE · {{windows}}</span></a>
 </div>
-<p class="release-links"><a href="docs/releases.html#v{{version}}">What’s new in v{{version}}{{#preview}} Preview{{/preview}}</a> <a href="{{repo}}/releases/download/desktop-v{{version}}/SHA256SUMS.txt">SHA256SUMS.txt</a> <a href="docs/limits.html">Known limits</a></p>
-<details><summary>Run from source with Go 1.25 or later</summary>
-<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>git clone {{repo}}.git
-cd drydock
-go run ./cmd/drydock serve</code></pre></div>
-<p>Open <code>http://127.0.0.1:8765</code> in your browser. See the <a href="docs/install.html#from-source">build instructions</a> for the desktop app.</p>
-</details>
+<p class="release-links"><a href="docs/releases.html#v{{version}}">Release details for v{{version}}</a> <a href="{{downloads}}/SHA256SUMS.txt">SHA256SUMS.txt</a> <a href="docs/limits.html">Known limits</a></p>
+{{/ready}}{{#pending}}<p class="sub">Installers are temporarily unavailable. <a href="docs/releases.html">View release history</a></p>{{/pending}}
 </div>
 </section>
 <dialog class="viewer" aria-labelledby="view-title">

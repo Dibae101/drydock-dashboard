@@ -37,7 +37,7 @@ code,pre,kbd{font-family:var(--mono)}
 .search span{flex:1;text-align:start}.search kbd{font-size:13px;border:1px solid var(--rule);border-radius:3px;padding:0 6px;background:var(--bg)}
 .icon{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;border-radius:4px;color:var(--soft)}
 .icon:hover,.search:hover{color:var(--ink)}
-.github{display:flex;align-items:center;gap:8px;height:44px;padding-inline:14px;background:var(--ink);color:var(--bg);border-radius:4px;text-decoration:none;font-weight:650;font-size:15px}
+.watch{display:flex;align-items:center;gap:8px;height:44px;padding-inline:14px;background:var(--ink);color:var(--bg);border-radius:4px;text-decoration:none;font-weight:650;font-size:15px}
 #menu{display:none}
 
 /* Sections */
@@ -60,10 +60,10 @@ p:has(>.more){margin:22px 0 -14px}.more{display:inline-block;font-weight:650;pad
 .home .brand img{width:37px}
 .home .band[id]{scroll-margin-top:-14px}
 .home .top nav a:hover,.home .icon:hover{color:var(--link)}
-.home .search,.home .github,.home .icon{height:39px;border-radius:8px}
+.home .search,.home .watch,.home .icon{height:39px;border-radius:8px}
 .home .search{min-width:156px}
-.home .github{padding-inline:15px}
-.home .github:hover{background:var(--link)}
+.home .watch{padding-inline:15px}
+.home .watch:hover{background:var(--link)}
 .home .more{display:inline-flex;gap:10px;align-items:center;text-decoration:none}
 .home .more::after{content:"→";font-size:1.22em;line-height:1;font-weight:500}
 .home .more:hover{text-decoration:underline}
@@ -152,6 +152,13 @@ p:has(>.more){margin:22px 0 -14px}.more{display:inline-block;font-weight:650;pad
 .viewer img{max-height:calc(96dvh - 52px);width:auto;max-width:96vw;object-fit:contain}
 .viewer form{justify-content:space-between;padding:6px 10px 6px 18px;font-weight:620}
 .viewer .icon{font-size:24px}
+#demo{width:min(1100px,95vw);max-height:94dvh;margin:auto}
+#demo form{justify-content:space-between;padding:5px 10px 5px 18px}
+#demo button{font-size:24px}
+#demo video{display:block;background:#0c1626;width:100%;height:auto;max-height:calc(90dvh - 114px)}
+#demo details{padding:10px 20px;font-size:16px}
+#demo summary{cursor:pointer;color:var(--link);font-weight:650}
+#demo li+li{margin-top:6px}
 body:has(dialog[open]){overflow:hidden}
 
 .g{stroke:var(--gold)}.b{stroke:var(--blue)}.r{stroke:var(--red)}
@@ -303,9 +310,9 @@ dialog form{display:flex;align-items:center;border-bottom:1px solid var(--rule);
 }
 @media(max-width:700px){
  .home .brand{gap:8px}.home .brand img{width:32px}
- .tools{gap:3px}.home .github,.home .search,.home .icon{width:38px;min-width:38px;justify-content:center}
- .home .github,.home .search{padding:0;border:none;background:none;color:var(--ink)}
- .home .github:hover{background:var(--tint)}
+ .tools{gap:3px}.home .watch,.home .search,.home .icon{width:38px;min-width:38px;justify-content:center}
+ .home .watch,.home .search{padding:0;border:none;background:none;color:var(--ink)}
+ .home .watch:hover{background:var(--tint)}
  .intro .platforms{font-size:13px}
  .acts{gap:9px}.btn{font-size:15px;gap:7px;padding:0 14px;min-height:48px}
  .stack-strip{padding-block:24px}
@@ -314,7 +321,7 @@ dialog form{display:flex;align-items:center;border-bottom:1px solid var(--rule);
  .expand .zoom{bottom:6px;right:6px}
  .viewer img{max-height:none;max-width:none;width:170vw}
  .marks,.marks.small{grid-template-columns:repeat(2,minmax(0,1fr))}.marks li{gap:10px;padding:10px 12px;font-size:15.5px}.code pre{padding:58px 18px 18px}
- .github span{display:none}.github{padding-inline:12px}
+ .watch span{display:none}.watch{padding-inline:12px}
  .table table,.table tbody,.table tr,.table td{display:block}.table thead{display:none}.table tr{padding-block:12px;border-bottom:1px solid var(--rule)}.table td{border:0;padding:2px 0}.table td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft);font-weight:600}.table td:empty{display:none}
 }
 @media(max-width:380px){

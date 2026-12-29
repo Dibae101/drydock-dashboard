@@ -2,12 +2,16 @@
 // No packages to install. The result is plain HTML that opens from any folder.
 import {readFileSync as read,writeFileSync as write,readdirSync as list,mkdirSync as make,rmSync as remove,cpSync as copy} from 'node:fs';
 
-// update.mjs keeps this list equal to the releases on GitHub. The newest is first.
+import {origin,manifest,url} from './installers.mjs';
+
+// Only versions with a verified public manifest get download links.
 const releases=JSON.parse(read('src/releases.json','utf8')),newest=releases[0];
 const mb=n=>Math.round(n/1e6)+' MB',day=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-const site={version:newest.version,date:day(newest.date),mac:mb(newest.files.mac),intel:mb(newest.files.intel),windows:mb(newest.files.windows),repo:'https://github.com/Dibae101/drydock',here:'https://github.com/Dibae101/drydock-dashboard'};
+for(const release of releases)if(release.sha256)manifest(release);
+const site={version:newest.version,date:day(newest.date),mac:mb(newest.files.mac),intel:mb(newest.files.intel),windows:mb(newest.files.windows),downloads:origin+'/v'+newest.version,here:'https://github.com/Dibae101/drydock-dashboard'};
 // {{version}} and the like, and text that only a preview shows: {{#preview}}...{{/preview}}
-const fill=s=>s.replace(/\{\{#preview\}\}([\s\S]*?)\{\{\/preview\}\}/g,(_,t)=>newest.preview?t:'').replace(/\{\{(\w+)\}\}/g,(all,k)=>site[k]??all);
+const flags={preview:newest.preview,ready:!!newest.sha256,pending:!newest.sha256};
+const fill=s=>s.replace(/\{\{#(ready|pending|preview)\}\}([\s\S]*?)\{\{\/\1\}\}/g,(_,k,t)=>flags[k]?t:'').replace(/\{\{(\w+)\}\}/g,(all,k)=>site[k]??all);
 const groups=['Start here','Deploy','Run','Trust','Project'];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const slug=s=>s.toLowerCase().replace(/<[^>]+>|&\w+;/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -71,12 +75,14 @@ function markdown(src,notes){
 }
 function history(){
  return releases.map((v,n)=>{
-  const at=`${site.repo}/releases/download/desktop-v${v.version}/`,link=(f,t,s)=>`<a href="${at}${f}">${t}</a> ${s}`;
-  const notes=markdown((v.notes||'No notes.').replace(/^( *)\* /gm,'$1- '),true).html;
+  const link=(key,label)=>`<a href="${url(v.version,key)}">${label}</a>${key==='sums'?'':' '+mb(v.files[key])}`;
+  const notes=markdown((v.notes||'').replace(/^( *)\* /gm,'$1- ')
+   .replace(/\[([^\]]+)\]\(https:\/\/github\.com\/Dibae101\/drydock\/releases\/tag\/desktop-v([\d.]+)\)/g,(_,label,num)=>releases.some(r=>r.version===num)?label+' (version '+num+')':label)
+   .replace(/\[([^\]]+)\]\(https:\/\/github\.com\/Dibae101\/drydock\/[^)]+\)/g,'$1'),true).html;
   return `<section class="release"><h2 id="v${v.version}">${v.version}<a class="anchor" href="#v${v.version}" aria-label="Link to this version">#</a></h2>
 <p>${day(v.date)}${v.preview?', preview':''}</p>
-<p>${[link(`Drydock-mac-arm64-${v.version}.dmg`,'Mac, Apple chip',mb(v.files.mac)),link(`Drydock-mac-x64-${v.version}.dmg`,'Mac, Intel chip',mb(v.files.intel)),link(`Drydock-win-x64-${v.version}.exe`,'Windows',mb(v.files.windows)),link('SHA256SUMS.txt','Checksums','')].join('<br>')}</p>
-${n?`<details><summary>What changed in ${v.version}</summary>${notes}</details>`:notes}</section>`;
+${v.sha256?'<p>'+[link('mac','Mac, Apple silicon'),link('intel','Mac, Intel'),link('windows','Windows x64'),link('sums','Checksums')].join('<br>')+'</p>':''}
+${n&&notes?`<details><summary>What changed in ${v.version}</summary>${notes}</details>`:notes}</section>`;
  }).join('\n');
 }
 // Width and height keep the page from jumping while a picture loads.
@@ -96,7 +102,7 @@ function picture(src,dark,alt,root,extra=''){
 const figure=(src,dark,alt,caption,root)=>`<figure class="shot">${picture(src,dark,alt,root)}${caption?`<figcaption>${inline(caption)}</figcaption>`:''}</figure>`;
 
 const icons={
- github:'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>',
+ play:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20z"/></svg>',
  search:'<svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></g></svg>',
  theme:'<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>',
  menu:'<svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h14M3 10h14M3 14h14"/></svg>'};
@@ -128,7 +134,7 @@ function page({title,about,body,root,here='',kind}){
 <div class="tools">
 <button type="button" id="search-open" class="search" aria-label="Search documentation" aria-haspopup="dialog">${icons.search}<span>Search</span><kbd>/</kbd></button>
 <button type="button" id="theme" class="icon" aria-label="Switch between light and dark">${icons.theme}</button>
-<a class="github" href="${site.repo}" aria-label="Drydock on GitHub">${icons.github}<span>GitHub</span></a>
+<a class="watch" href="${root}assets/walkthrough.mp4" aria-label="Watch the 46-second Drydock walkthrough">${icons.play}<span>Watch demo</span></a>
 <button type="button" id="menu" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav">${icons.menu}</button>
 </div>
 </header>
@@ -137,11 +143,24 @@ ${body}
 <div class="foot-in">
 <div class="foot-brand"><img src="${root}assets/drydock.svg" width="44" height="44" alt=""><p>Drydock ${site.version}, ${site.date}${newest.preview?'<br>This is a preview. Do not use it for production systems yet.':''}</p></div>
 <nav aria-label="Documentation"><h2>Documentation</h2><a href="${root}docs/install.html">Install</a><a href="${root}docs/quickstart.html">First release</a><a href="${root}docs/architecture.html">Architecture</a><a href="${root}docs/security.html">Secrets and models</a></nav>
-<nav aria-label="Project"><h2>Project</h2><a href="${site.repo}">Source code</a><a href="${root}docs/releases.html">Releases</a><a href="${site.repo}/issues">Report a problem</a><a href="${root}docs/contributing.html">Work on Drydock</a></nav>
+<nav aria-label="Project"><h2>Project</h2><a href="${root}index.html#download">Downloads</a><a href="${root}docs/releases.html">Releases</a><a href="${site.here}/issues">Report a website issue</a><a href="${root}docs/contributing.html">Contribute to the site</a></nav>
 <nav aria-label="Status"><h2>Status</h2><a href="${root}docs/roadmap.html">What works, what is next</a><a href="${root}docs/stacks.html">Tested stacks</a><a href="${root}docs/limits.html">Limits</a></nav>
 </div>
 </footer>
 <dialog id="search" aria-label="Search the documentation"><form method="dialog"><input id="search-text" type="search" aria-label="Search the documentation" placeholder="Search the documentation" autocomplete="off" aria-controls="search-list"><button class="icon" aria-label="Close">Esc</button></form><ol id="search-list"></ol></dialog>
+<dialog id="demo" aria-labelledby="demo-title">
+<form method="dialog"><b id="demo-title">Drydock walkthrough · 0:46</b><button class="icon" aria-label="Close video">×</button></form>
+<video controls playsinline preload="none" width="1600" height="900" src="${root}assets/walkthrough.mp4" aria-label="Drydock walkthrough with on-screen instructions"></video>
+<details><summary>Read the walkthrough</summary>
+<ol>
+<li>Choose <strong>Git repository</strong> and paste your project link. You can also open a folder or ZIP.</li>
+<li>Select <strong>Connect a server</strong> for Linux over SSH, or <strong>Set up AWS</strong> for your own account.</li>
+<li>Review the target and commands before approving. In the example, Drydock flags a file deletion and a firewall change.</li>
+<li>Confirm the rehearsal passed its health check before releasing to staging.</li>
+<li>If the check fails, visitors keep the working version. Choose <strong>Explain it</strong> to investigate the log.</li>
+<li>Check the response time in <strong>Status</strong>. Choose <strong>Roll back</strong> to restore the previous version.</li>
+</ol></details>
+</dialog>
 <script src="${root}assets/search.js" defer></script>
 <script src="${root}assets/site.js" defer></script>
 </body>

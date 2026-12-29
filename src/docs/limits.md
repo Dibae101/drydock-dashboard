@@ -40,4 +40,4 @@ Drydock shows AWS's own sentence and the next way to go. New accounts often have
 
 ## Ask or report
 
-Write an issue in the [repository](https://github.com/Dibae101/drydock/issues). Say your version, your system and the last lines of the log. Remove addresses and secret values first.
+For a documentation issue, [report a problem with the website](https://github.com/Dibae101/drydock-dashboard/issues). Include the affected page and your version. Remove addresses, logs and secret values before posting.

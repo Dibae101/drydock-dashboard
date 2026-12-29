@@ -1,29 +1,29 @@
 name: Show the newest Drydock
-# Twice an hour: has Drydock published, changed or withdrawn a release?
-# If so, the list in src/releases.json changes on main, and Cloudflare
-# publishes the site again. It needs no password or key. To run it at once:
-# Actions, "Show the newest Drydock", "Run workflow".
+# The private publisher creates the public release with a dashboard-scoped token.
+# A scheduled check catches missed events and changes to the release listing.
 on:
+  release:
+    types: [published, released, deleted, unpublished]
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [update.mjs, .github/workflows/versions.yml]
+    paths: [update.mjs, installers.mjs, .github/workflows/versions.yml]
 permissions:
   contents: write
 concurrency:
   group: versions
 jobs:
   update:
-    if: github.repository == 'Dibae101/drydock-dashboard' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Dibae101/drydock-dashboard' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-      - name: Ask GitHub for the releases
+      - name: Check the public dashboard releases and installer digests
         id: news
         run: node update.mjs
         env:
@@ -39,5 +39,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "$MESSAGE" -- src/releases.json
-          git pull --rebase origin main
           git push origin main

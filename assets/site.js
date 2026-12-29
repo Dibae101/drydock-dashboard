@@ -25,6 +25,18 @@ document.addEventListener('keydown',e=>{
  }
 });
 
+// The link also plays the MP4 directly if JavaScript is disabled.
+const demo=$('#demo'),video=$('video',demo);
+$('.watch').addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();
+ setMenu(false);
+ demo.showModal();
+ video.play().catch(()=>{}); // The native play button remains available.
+});
+demo.addEventListener('click',e=>{if(e.target===demo)demo.close();});
+demo.addEventListener('close',()=>video.pause());
+
 // Copy buttons
 for(const b of $$('.copy'))b.addEventListener('click',async()=>{
  const code=$('code',b.parentElement);

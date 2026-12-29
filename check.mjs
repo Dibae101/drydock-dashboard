@@ -1,5 +1,6 @@
 // Checks the finished site in dist/. Run: node build.mjs && node check.mjs
-// With --online it also asks GitHub whether the downloads of the newest version exist.
+// --online checks the public upstream before deployment. --live checks the Worker too.
+import {names,url,upstream,publicSums} from './installers.mjs';
 import {readFileSync as read,existsSync as exists,readdirSync as list} from 'node:fs';
 import {posix as path} from 'node:path';
 
@@ -22,16 +23,28 @@ for(const p of pages){
   else if(anchor&&!ids[target]?.includes(anchor))bad.push(`${p}: ${url} has no such section`);
  }
 }
-const {version}=JSON.parse(read('src/releases.json','utf8'))[0];
-const downloads=[...new Set([...text['index.html'].matchAll(/href="([^"]+\/releases\/download\/[^"]+)"/g)].map(m=>m[1]))];
-const release='https://github.com/Dibae101/drydock/releases/download/desktop-v'+version+'/';
-for(const name of [`Drydock-mac-arm64-${version}.dmg`,`Drydock-mac-x64-${version}.dmg`,`Drydock-win-x64-${version}.exe`,'SHA256SUMS.txt']){
- if(!downloads.includes(release+name))bad.push('index.html: missing download for '+name);
+const {version,files,sha256}=JSON.parse(read('src/releases.json','utf8'))[0];
+for(const [page,html] of Object.entries(text)){
+ if(/href="https:\/\/github\.com\/Dibae101\/drydock(?:["/#?]|\.git)/i.test(html))bad.push(page+': private GitHub link');
+ if(!html.includes('assets/walkthrough.mp4'))bad.push(page+': missing walkthrough');
 }
-if(downloads.length!==4)bad.push('index.html: expected three installers and their checksum file');
-if(process.argv.includes('--online'))await Promise.all(downloads.map(async u=>{
- const r=await fetch(u,{method:'HEAD',signal:AbortSignal.timeout(30000)}).catch(e=>({status:e.message}));
- if(r.status!==200)bad.push(`${u} answered ${r.status}`);
-}));
+for(const page of ['index.html','docs/install.html','docs/releases.html']){
+ for(const key of Object.keys(names(version))){
+  const has=text[page].includes('href="'+url(version,key)+'"');
+  if(has!==!!sha256)bad.push(page+': unexpected download state for '+key);
+ }
+}
+if(process.argv.includes('--online')||process.argv.includes('--live')){
+ const live=process.argv.includes('--live');
+ if(!sha256&&live)bad.push('No publicly verified release yet.');
+ if(sha256)await Promise.all(Object.keys(names(version)).map(async k=>{
+  const link=live?url(version,k):upstream(version,k);
+  const r=await fetch(link,{method:k==='sums'?'GET':'HEAD',redirect:live?'error':'follow',signal:AbortSignal.timeout(30000)});
+  if(r.status!==200)bad.push(link+' answered '+r.status);
+  else if(k==='sums'?await r.text()!==publicSums(version,sha256):Number(r.headers.get('content-length'))!==files[k])
+   bad.push(link+' does not match the verified release');
+  if(live&&!/^attachment/i.test(r.headers.get('content-disposition')||''))bad.push(link+' is not a direct download');
+ }));
+}
 if(bad.length){console.error(bad.join('\n'));process.exit(1);}
 console.log(`${pages.length} pages and ${links} links are fine. The site shows Drydock ${version}.`);
