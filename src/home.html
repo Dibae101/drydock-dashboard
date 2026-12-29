@@ -2,11 +2,6 @@
 <section class="hero">
 <div class="wrap">
 <div class="intro">
-<svg class="logo-lines" viewBox="0 0 120 36" fill="none" stroke-width="6" stroke-linecap="round" aria-hidden="true">
-<path stroke="#e0a100" d="M3 4C37 4 42 18 60 18S83 4 117 4"/>
-<path stroke="#2563c9" d="M3 18H117"/>
-<path stroke="#d1433b" d="M3 32C37 32 42 18 60 18S83 32 117 32"/>
-</svg>
 <h1>Deploy from chat.<br><em>Stay in control.</em></h1>
 <p>Give Drydock a Git repo and a Linux server or AWS account. Review the scripts it writes, test a copy of your app, and approve the release from your desktop.</p>
 <div class="acts">
@@ -17,12 +12,40 @@
 </div>
 <img class="harbor" src="assets/harbor.webp" width="1536" height="1024" fetchpriority="high" alt="">
 </div>
+<svg class="logo-lines" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+<path stroke="#e0a100" d="M0 9C28 9 34 50 50 50S72 14 100 14"/>
+<path stroke="#d1433b" d="M0 91C28 91 34 50 50 50S72 86 100 86"/>
+<path stroke="#2563c9" d="M0 50H100"/>
+</svg>
 </section>
 
 <section class="stack-strip" aria-label="Tested stacks">
 <div class="wrap">
 <ul>{{marks nodejs=Node.js,python=Python,go=Go,java=Java,rust=Rust,docker=Docker}}</ul>
 <a class="more" href="docs/stacks.html">All tested stacks</a>
+</div>
+</section>
+
+<section class="band tint" id="status">
+<div class="wrap">
+<h2>What the logo colors mean</h2>
+<div class="trio">
+<article class="blue">
+<h3>Blue · Healthy</h3>
+<p>The app passed its health check. Orders from GitHub responded in 13 ms.</p>
+<div class="peek">{{shot healthy.webp "Orders from GitHub is healthy. The blue status panel shows a response time of 13 ms."}}</div>
+</article>
+<article class="yellow">
+<h3>Yellow · Waiting</h3>
+<p>Drydock is waiting for you to approve a script or resume a paused job.</p>
+<div class="peek">{{shot paused.webp "The yellow status panel shows that the Night report job is paused."}}</div>
+</article>
+<article class="red">
+<h3>Red · Failed</h3>
+<p>The last run failed. Open the log to see what went wrong before you retry.</p>
+<div class="peek">{{shot failed.webp "The red status panel shows a failed run of Night report above the run history."}}</div>
+</article>
+</div>
 </div>
 </section>
 
@@ -38,14 +61,10 @@
 <button role="tab" id="w5" aria-controls="p5"><b>Test and release</b><span>Drydock starts a temporary copy. Once it passes its health check, you can approve the switch.</span></button>
 <button role="tab" id="w6" aria-controls="p6"><b>Diagnose a failure</b><span>See the error from the log. The previous version keeps serving visitors if the new one fails its check.</span></button>
 <button role="tab" id="w7" aria-controls="p7"><b>Track spending</b><span>Check estimates for each app and find resources left behind in AWS.</span></button>
-<button role="tab" id="w8" aria-controls="p8"><b>Check app health</b><span>Blue means the app passed its check. Gold means it needs your input. Red means a run failed.</span></button>
+<button role="tab" id="w8" aria-controls="p8"><b>Check app health</b><span>See how quickly your app responds and which version you can roll back to.</span></button>
 </div>
 <div class="walk-view">
 <p class="walk-caption"></p>
-<dialog class="viewer" aria-labelledby="view-title">
-<form method="dialog"><b id="view-title"></b><button class="icon" aria-label="Close screenshot">×</button></form>
-<div class="viewport" tabindex="0"></div>
-</dialog>
 <div role="tabpanel" id="p1" aria-labelledby="w1">{{shot start.webp "The start screen offers a Git repository, a local project, a server, or an AWS account."}}</div>
 <div role="tabpanel" id="p2" aria-labelledby="w2">{{shot where.webp "Drydock asks where the sample project should run."}}</div>
 <div role="tabpanel" id="p3" aria-labelledby="w3">{{shot aws-light.webp|aws-dark.webp "Estimated monthly AWS costs for a small server, containers, and Kubernetes."}}</div>
@@ -124,4 +143,8 @@ go run ./cmd/drydock serve</code></pre></div>
 </details>
 </div>
 </section>
+<dialog class="viewer" aria-labelledby="view-title">
+<form method="dialog"><b id="view-title"></b><button class="icon" aria-label="Close screenshot">×</button></form>
+<div class="viewport" tabindex="0"></div>
+</dialog>
 </main>

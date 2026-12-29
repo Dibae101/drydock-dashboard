@@ -33,10 +33,39 @@ for(const b of $$('.copy'))b.addEventListener('click',async()=>{
  setTimeout(()=>{b.textContent='Copy';},1800);
 });
 
+// Status examples and tour panels share one screenshot viewer.
+const viewer=$('.viewer');
+function addZoom(panel,title){
+ const expand=document.createElement('button');
+ expand.type='button';
+ expand.className='expand';
+ expand.setAttribute('aria-label','Enlarge screenshot for '+title);
+ expand.setAttribute('aria-haspopup','dialog');
+ expand.innerHTML='<span class="icon zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>';
+ expand.addEventListener('click',()=>{
+  // Pick the image for the current theme, even after the theme changes.
+  const source=$$('img',panel).find(img=>img.getClientRects().length);
+  const image=new Image();
+  image.alt=source.alt;
+  image.decoding='sync';
+  image.src=source.src;
+  $('#view-title').textContent=title;
+  const viewport=$('.viewport',viewer);
+  viewport.replaceChildren(image);
+  viewer.showModal();
+  viewport.scrollTo(0,0);
+ });
+ panel.append(expand);
+}
+if(viewer){
+ for(const card of $$('.trio article'))addZoom($('.peek',card),$('h3',card).textContent);
+ viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
+}
+
 // The walk through a release: a list on the left, its picture on the right.
 const walk=$('.walk');
 if(walk){
- const tabs=$$('[role=tab]',walk),viewer=$('.viewer',walk);
+ const tabs=$$('[role=tab]',walk);
  const caption=$('.walk-caption',walk);
  const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
  function show(n,focus=false){
@@ -58,29 +87,8 @@ if(walk){
    e.preventDefault();
    show((next+tabs.length)%tabs.length,true);
   });
-
-  const expand=document.createElement('button'),title=$('b',t).textContent;
-  expand.type='button';
-  expand.className='expand';
-  expand.setAttribute('aria-label','Enlarge screenshot for '+title);
-  expand.setAttribute('aria-haspopup','dialog');
-  expand.innerHTML='<span class="icon zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>';
-  expand.addEventListener('click',()=>{
-   // Pick the image for the current theme, even after the theme changes.
-   const source=$$('img',panels[i]).find(img=>img.getClientRects().length);
-   const image=new Image();
-   image.alt=source.alt;
-   image.decoding='sync';
-   image.src=source.src;
-   $('#view-title').textContent=title;
-   const viewport=$('.viewport',viewer);
-   viewport.replaceChildren(image);
-   viewer.showModal();
-   viewport.scrollTo(0,0);
-  });
-  panels[i].append(expand);
+  addZoom(panels[i],$('b',t).textContent);
  });
- viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
 }
 
 // Mark the section that is being read.
