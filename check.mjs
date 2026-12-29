@@ -24,7 +24,11 @@ for(const p of pages){
 }
 const {version}=JSON.parse(read('src/releases.json','utf8'))[0];
 const downloads=[...new Set([...text['index.html'].matchAll(/href="([^"]+\/releases\/download\/[^"]+)"/g)].map(m=>m[1]))];
-if(downloads.length!==3||downloads.some(u=>!u.includes(`-${version}.`)))bad.push(`index.html: the downloads are not those of ${version}`);
+const release='https://github.com/Dibae101/drydock/releases/download/desktop-v'+version+'/';
+for(const name of [`Drydock-mac-arm64-${version}.dmg`,`Drydock-mac-x64-${version}.dmg`,`Drydock-win-x64-${version}.exe`,'SHA256SUMS.txt']){
+ if(!downloads.includes(release+name))bad.push('index.html: missing download for '+name);
+}
+if(downloads.length!==4)bad.push('index.html: expected three installers and their checksum file');
 if(process.argv.includes('--online'))await Promise.all(downloads.map(async u=>{
  const r=await fetch(u,{method:'HEAD',signal:AbortSignal.timeout(30000)}).catch(e=>({status:e.message}));
  if(r.status!==200)bad.push(`${u} answered ${r.status}`);

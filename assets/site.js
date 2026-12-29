@@ -9,8 +9,20 @@ $('#theme').addEventListener('click',()=>{
  root.dataset.theme=dark?'light':'dark';
  try{localStorage.setItem('drydock.theme',root.dataset.theme);}catch{}
 });
-$('#menu').addEventListener('click',e=>{
- const open=document.body.classList.toggle('menu');e.currentTarget.setAttribute('aria-expanded',String(open));
+const menu=$('#menu');
+function setMenu(open){
+ document.body.classList.toggle('menu',open);
+ menu.setAttribute('aria-expanded',String(open));
+}
+menu.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu')));
+document.addEventListener('click',e=>{
+ if(document.body.classList.contains('menu')&&!menu.contains(e.target))setMenu(false);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.body.classList.contains('menu')){
+  setMenu(false);
+  menu.focus();
+ }
 });
 
 // Copy buttons
@@ -24,13 +36,51 @@ for(const b of $$('.copy'))b.addEventListener('click',async()=>{
 // The walk through a release: a list on the left, its picture on the right.
 const walk=$('.walk');
 if(walk){
- const tabs=$$('[role=tab]',walk),panels=$$('[role=tabpanel]',walk);
- const show=(n,focus)=>{tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===n));t.tabIndex=i===n?0:-1;panels[i].hidden=i!==n;});if(focus)tabs[n].focus();};
- walk.classList.add('ready');show(0);
+ const tabs=$$('[role=tab]',walk),viewer=$('.viewer',walk);
+ const caption=$('.walk-caption',walk);
+ const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+ function show(n,focus=false){
+  tabs.forEach((t,i)=>{
+   t.setAttribute('aria-selected',String(i===n));
+   t.tabIndex=i===n?0:-1;
+   panels[i].hidden=i!==n;
+  });
+  caption.textContent=$('span',tabs[n]).textContent;
+  if(focus)tabs[n].focus();
+ }
+ walk.classList.add('ready');
+ show(0);
  tabs.forEach((t,i)=>{
   t.addEventListener('click',()=>show(i));
-  t.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show((i+d+tabs.length)%tabs.length,true);}});
+  t.addEventListener('keydown',e=>{
+   const next={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+   if(next===undefined)return;
+   e.preventDefault();
+   show((next+tabs.length)%tabs.length,true);
+  });
+
+  const expand=document.createElement('button'),title=$('b',t).textContent;
+  expand.type='button';
+  expand.className='expand';
+  expand.setAttribute('aria-label','Enlarge screenshot for '+title);
+  expand.setAttribute('aria-haspopup','dialog');
+  expand.innerHTML='<span class="icon zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>';
+  expand.addEventListener('click',()=>{
+   // Pick the image for the current theme, even after the theme changes.
+   const source=$$('img',panels[i]).find(img=>img.getClientRects().length);
+   const image=new Image();
+   image.alt=source.alt;
+   image.decoding='sync';
+   image.src=source.src;
+   $('#view-title').textContent=title;
+   const viewport=$('.viewport',viewer);
+   viewport.replaceChildren(image);
+   viewer.showModal();
+   viewport.scrollTo(0,0);
+  });
+  panels[i].append(expand);
  });
+ viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
 }
 
 // Mark the section that is being read.
@@ -45,7 +95,7 @@ if(side&&matchMedia('(max-width:900px)').matches)side.open=false;
 
 // Search
 const box=$('#search'),input=$('#search-text'),out=$('#search-list'),pages=window.DRYDOCK_SEARCH||[];
-const open=()=>{box.showModal();input.select();find();};
+const open=()=>{setMenu(false);box.showModal();input.select();find();};
 function find(){
  const words=input.value.toLowerCase().split(/\s+/).filter(Boolean);
  const found=!words.length?pages.slice(0,7).map(p=>({p,score:1})):pages.map(p=>{
@@ -76,7 +126,7 @@ out.addEventListener('keydown',e=>{const all=$$('a',out),n=all.indexOf(document.
 out.addEventListener('click',e=>{if(e.target.closest('a'))box.close();});
 box.addEventListener('click',e=>{if(e.target===box)box.close();});
 addEventListener('keydown',e=>{
- if(box.open||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
+ if($('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
  if(e.key==='/'||(e.key==='k'&&(e.metaKey||e.ctrlKey))){e.preventDefault();open();}
 });
 }

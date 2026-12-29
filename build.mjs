@@ -48,9 +48,9 @@ function markdown(src,notes){
  while(i<L.length){
   const l=L[i];let m;
   if(!l.trim()){i++;continue;}
-  if(l==='{{map}}'){out.push(map);i++;continue;}
-  if(l==='{{releases}}'){for(const v of releases){toc.push([2,'v'+v.version,v.version]);say(v.version+'. '+v.notes);}out.push(history());i++;continue;}
-  if(m=l.match(/^```(\w*)/)){const b=[];i++;while(!/^```/.test(L[i]))b.push(L[i++]);i++;
+  if(!notes&&l==='{{map}}'){out.push(map);i++;continue;}
+  if(!notes&&l==='{{releases}}'){for(const v of releases){toc.push([2,'v'+v.version,v.version]);say(v.version+'. '+v.notes);}out.push(history());i++;continue;}
+  if(m=l.match(/^```(\w*)/)){const b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;
    out.push(`<div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>${esc(b.join('\n'))}</code></pre></div>`);say(b.join(' '));continue;}
   if(notes&&(m=l.match(/^#+ (.*)/))){out.push(`<h3>${inline(m[1],notes)}</h3>`);i++;continue;}
   if(m=l.match(/^(#{2,3}) (.*)/)){const h=inline(m[2]),id=slug(h),n=m[1].length;toc.push([n,id,h.replace(/<[^>]+>/g,'')]);
@@ -126,9 +126,9 @@ function page({title,about,body,root,here='',kind}){
 <a class="brand" href="${root}index.html"><img src="${root}assets/drydock.svg" width="34" height="34" alt="">Drydock</a>
 <nav aria-label="Main" id="nav">${nav.map(([t,u,k])=>`<a href="${root}${u}"${k===current?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <div class="tools">
-<button type="button" id="search-open" class="search">${icons.search}<span>Search</span><kbd>/</kbd></button>
+<button type="button" id="search-open" class="search" aria-label="Search documentation" aria-haspopup="dialog">${icons.search}<span>Search</span><kbd>/</kbd></button>
 <button type="button" id="theme" class="icon" aria-label="Switch between light and dark">${icons.theme}</button>
-<a class="github" href="${site.repo}">${icons.github}<span>GitHub</span></a>
+<a class="github" href="${site.repo}" aria-label="Drydock on GitHub">${icons.github}<span>GitHub</span></a>
 <button type="button" id="menu" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav">${icons.menu}</button>
 </div>
 </header>
@@ -140,9 +140,8 @@ ${body}
 <nav aria-label="Project"><h2>Project</h2><a href="${site.repo}">Source code</a><a href="${root}docs/releases.html">Releases</a><a href="${site.repo}/issues">Report a problem</a><a href="${root}docs/contributing.html">Work on Drydock</a></nav>
 <nav aria-label="Status"><h2>Status</h2><a href="${root}docs/roadmap.html">What works, what is next</a><a href="${root}docs/stacks.html">Tested stacks</a><a href="${root}docs/limits.html">Limits</a></nav>
 </div>
-<p class="foot-note">Product logos come from <a href="https://github.com/devicons/devicon">Devicon</a> and belong to their owners. Their use here does not mean that these companies support Drydock.</p>
 </footer>
-<dialog id="search" aria-label="Search the documentation"><form method="dialog"><input id="search-text" type="search" placeholder="Search the documentation" autocomplete="off" aria-controls="search-list"><button class="icon" aria-label="Close">Esc</button></form><ol id="search-list"></ol></dialog>
+<dialog id="search" aria-label="Search the documentation"><form method="dialog"><input id="search-text" type="search" aria-label="Search the documentation" placeholder="Search the documentation" autocomplete="off" aria-controls="search-list"><button class="icon" aria-label="Close">Esc</button></form><ol id="search-list"></ol></dialog>
 <script src="${root}assets/search.js" defer></script>
 <script src="${root}assets/site.js" defer></script>
 </body>
@@ -151,7 +150,10 @@ ${body}
 
 // Documentation
 const docs=list('src/docs').filter(f=>f.endsWith('.md')).map(f=>{
- const m=read('src/docs/'+f,'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+ // Normalize Windows checkouts before parsing both the header and the Markdown body.
+ const source=read('src/docs/'+f,'utf8').replace(/\r\n?/g,'\n');
+ const m=source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+ if(!m)throw Error('Missing or malformed front matter in src/docs/'+f);
  const d=Object.fromEntries(m[1].split('\n').map(l=>[l.slice(0,l.indexOf(':')),l.slice(l.indexOf(':')+1).trim()]));
  return {...d,name:f.replace('.md',''),order:Number(d.order),body:fill(m[2])};
 }).sort((a,b)=>groups.indexOf(a.group)-groups.indexOf(b.group)||a.order-b.order);

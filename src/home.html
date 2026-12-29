@@ -1,114 +1,103 @@
 <main id="main">
 <section class="hero">
 <div class="wrap">
-<h1>Deploy to your own server or cloud from a chat</h1>
-<p>Drydock is a desktop app for Mac and Windows. Paste a link to your code, and it writes the scripts, builds the app, tries a copy and releases it. You read every script first, and nothing runs until you approve it.</p>
-<div class="acts"><a class="btn main" href="{{repo}}/releases/tag/desktop-v{{version}}">Download {{version}}</a><a class="btn" href="docs/quickstart.html">Make a first release</a><a class="btn" href="{{repo}}">Source on GitHub</a></div>
+<div class="intro">
+<svg class="logo-lines" viewBox="0 0 120 36" fill="none" stroke-width="6" stroke-linecap="round" aria-hidden="true">
+<path stroke="#e0a100" d="M3 4C37 4 42 18 60 18S83 4 117 4"/>
+<path stroke="#2563c9" d="M3 18H117"/>
+<path stroke="#d1433b" d="M3 32C37 32 42 18 60 18S83 32 117 32"/>
+</svg>
+<h1>Deploy from chat.<br><em>Stay in control.</em></h1>
+<p>Give Drydock a Git repo and a Linux server or AWS account. Review the scripts it writes, test a copy of your app, and approve the release from your desktop.</p>
+<div class="acts">
+<a class="btn main" href="#download"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Drydock</a>
+<a class="btn" href="docs/quickstart.html">Quickstart <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </div>
-<div class="dock">
-<svg class="line in" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M-5 6C45 6 55 50 101 50"/><path class="b" d="M-5 50H101"/><path class="r" d="M-5 94C45 94 55 50 101 50"/></svg>
-<svg class="line out" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M-1 50C45 50 55 6 105 6"/><path class="b" d="M-1 50H105"/><path class="r" d="M-1 50C45 50 55 94 105 94"/></svg>
-<svg class="line both" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M-5 14C28 14 34 50 50 50S72 14 105 14"/><path class="b" d="M-5 50H105"/><path class="r" d="M-5 86C28 86 34 50 50 50S72 86 105 86"/></svg>
-<div class="window">{{shot approve-light.webp|approve-dark.webp! "Drydock asks for approval of a script. It names the server, marks two risky lines in red, and wants the address of the server typed before it runs."}}</div>
+<p class="platforms">macOS and Windows <span aria-hidden="true">·</span> Unsigned installers</p>
 </div>
-</section>
-
-<section class="band">
-<div class="wrap">
-<h2>The colors of the logo tell you where you stand</h2>
-<p class="sub">Every screen uses the same three. These are pictures of real apps on a test server.</p>
-<div class="trio">
-<article class="blue"><h3>Blue: it runs</h3><p>The app passed its check. Drydock shows how fast it answered, and keeps the version before for a rollback.</p><div class="peek">{{shot healthy.webp "Status page in blue: Orders from GitHub is healthy, answered in 13 ms."}}</div></article>
-<article class="gold"><h3>Gold: your turn</h3><p>Something waits for you, such as an approval, a missing value or a paused job.</p><div class="peek">{{shot paused.webp "Status page in gold: Night report is paused."}}</div></article>
-<article class="red"><h3>Red: it stopped</h3><p>A run failed. The log is one click away, and visitors keep the last version that worked.</p><div class="peek">{{shot failed.webp "Status page in red: The last run of Night report failed, with the list of runs below."}}</div></article>
-</div>
+<img class="harbor" src="assets/harbor.webp" width="1536" height="1024" fetchpriority="high" alt="">
 </div>
 </section>
 
-<section class="band tint">
+<section class="stack-strip" aria-label="Tested stacks">
 <div class="wrap">
-<h2>From a link to a release</h2>
+<ul>{{marks nodejs=Node.js,python=Python,go=Go,java=Java,rust=Rust,docker=Docker}}</ul>
+<a class="more" href="docs/stacks.html">All tested stacks</a>
+</div>
+</section>
+
+<section class="band tour" id="tour">
+<div class="wrap">
+<h2>From repo to release</h2>
 <div class="walk">
-<div class="walk-list" role="tablist" aria-label="Steps of a release" aria-orientation="vertical">
-<button role="tab" id="w1" aria-controls="p1"><b>Say what you need</b><span>Paste a Git link, add a folder or ZIP, or ask for work on a server.</span></button>
-<button role="tab" id="w2" aria-controls="p2"><b>Choose where it runs</b><span>Any Linux server you reach over SSH, or your AWS account.</span></button>
-<button role="tab" id="w3" aria-controls="p3"><b>See the price first</b><span>Each way to run in AWS shows its cost a month before anything is made.</span></button>
-<button role="tab" id="w4" aria-controls="p4"><b>Rehearse, then release</b><span>A temporary copy has to pass its check. Then the new version takes over.</span></button>
-<button role="tab" id="w5" aria-controls="p5"><b>Know why it failed</b><span>A broken version never goes live. You read its own last words.</span></button>
-<button role="tab" id="w6" aria-controls="p6"><b>Watch the bill</b><span>One page lists what costs money and finds what was left behind.</span></button>
+<div class="walk-list" role="tablist" aria-label="Explore Drydock" aria-orientation="vertical">
+<button role="tab" id="w1" aria-controls="p1"><b>Bring your code</b><span>Paste a Git link, open a folder, or import a ZIP. Drydock figures out how to build your app.</span></button>
+<button role="tab" id="w2" aria-controls="p2"><b>Choose a destination</b><span>Connect your own Linux server over SSH or select an AWS account.</span></button>
+<button role="tab" id="w3" aria-controls="p3"><b>Compare AWS costs</b><span>See estimated monthly prices before you create any resources.</span></button>
+<button role="tab" id="w4" aria-controls="p4"><b>Review the script</b><span>Check the target and the lines Drydock flags as risky. Edit, approve, or stop here.</span></button>
+<button role="tab" id="w5" aria-controls="p5"><b>Test and release</b><span>Drydock starts a temporary copy. Once it passes its health check, you can approve the switch.</span></button>
+<button role="tab" id="w6" aria-controls="p6"><b>Diagnose a failure</b><span>See the error from the log. The previous version keeps serving visitors if the new one fails its check.</span></button>
+<button role="tab" id="w7" aria-controls="p7"><b>Track spending</b><span>Check estimates for each app and find resources left behind in AWS.</span></button>
+<button role="tab" id="w8" aria-controls="p8"><b>Check app health</b><span>Blue means the app passed its check. Gold means it needs your input. Red means a run failed.</span></button>
 </div>
 <div class="walk-view">
-<div role="tabpanel" id="p1" aria-labelledby="w1">{{shot start.webp "The start screen asks: What needs doing? Below it are ways to add code, a server or an AWS account."}}</div>
-<div role="tabpanel" id="p2" aria-labelledby="w2">{{shot where.webp "A card asks where the sample project should run."}}</div>
-<div role="tabpanel" id="p3" aria-labelledby="w3">{{shot aws-light.webp|aws-dark.webp "Ways to run in AWS with prices: small server about 21 dollars a month, containers about 53, Kubernetes about 146 for the cluster."}}</div>
-<div role="tabpanel" id="p4" aria-labelledby="w4">{{shot released.webp "A Go service passed its rehearsal and was released to staging."}}</div>
-<div role="tabpanel" id="p5" aria-labelledby="w5"><div class="mat">{{shot why.webp "A dialog says that a version was not released, and shows the error from its log."}}</div></div>
-<div role="tabpanel" id="p6" aria-labelledby="w6">{{shot costs.webp "The Costs page: about 21 dollars a month, one server, and a budget alert."}}</div>
+<p class="walk-caption"></p>
+<dialog class="viewer" aria-labelledby="view-title">
+<form method="dialog"><b id="view-title"></b><button class="icon" aria-label="Close screenshot">×</button></form>
+<div class="viewport" tabindex="0"></div>
+</dialog>
+<div role="tabpanel" id="p1" aria-labelledby="w1">{{shot start.webp "The start screen offers a Git repository, a local project, a server, or an AWS account."}}</div>
+<div role="tabpanel" id="p2" aria-labelledby="w2">{{shot where.webp "Drydock asks where the sample project should run."}}</div>
+<div role="tabpanel" id="p3" aria-labelledby="w3">{{shot aws-light.webp|aws-dark.webp "Estimated monthly AWS costs for a small server, containers, and Kubernetes."}}</div>
+<div role="tabpanel" id="p4" aria-labelledby="w4">{{shot approve-light.webp|approve-dark.webp "Drydock highlights two risky lines and requires the server address before it runs the script."}}</div>
+<div role="tabpanel" id="p5" aria-labelledby="w5">{{shot released.webp "A Go service passed its rehearsal and was released to staging."}}</div>
+<div role="tabpanel" id="p6" aria-labelledby="w6"><div class="mat">{{shot why.webp "Drydock explains why a release failed and shows the error from the log."}}</div></div>
+<div role="tabpanel" id="p7" aria-labelledby="w7">{{shot costs.webp "The Costs page shows an estimate of 21 dollars a month for one server."}}</div>
+<div role="tabpanel" id="p8" aria-labelledby="w8">{{shot healthy.webp "The blue status screen shows a healthy app with a response time of 13 milliseconds."}}</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band" id="architecture">
+<section class="band tint" id="architecture">
 <div class="wrap">
-<h2>Everything passes through your approval</h2>
-<p class="sub">Drydock runs on your computer. There is no Drydock cloud and no account to make. A model can suggest a script. Gold waits for you, blue goes on after your approval, and red ends there.</p>
+<h2>What runs where?</h2>
+<p class="sub">Drydock runs on your computer. Your app runs on your infrastructure. The model can suggest changes, but only you can approve them.</p>
 {{map}}
-<p><a class="more" href="docs/architecture.html">Read how each part works</a></p>
-</div>
-</section>
-
-<section class="band tint">
-<div class="wrap">
-<h2>What works today, and what is in development</h2>
-<p class="sub">Blue ran for real, on a rented Linux server or in a real AWS account. Gold is written and tested against a stand-in, but has not run for real yet.</p>
-<div class="two">
-<div><h3>{{state works}}</h3><ul class="ticks">
-<li><b>Releases to a Linux server</b> with a rehearsal, a backup, a health check and a way back</li>
-<li><b>Scripts from chat</b> with risky lines marked, live output and Stop</li>
-<li><b>Deploy on push</b> from GitHub, with a private copy for each pull request</li>
-<li><b>PostgreSQL, MySQL and MongoDB</b> next to the app, backed up and restored</li>
-<li><b>AWS:</b> a small server, a Lambda function, a website, and private containers on Fargate</li>
-<li><b>Server safety:</b> key-only sign-in, firewall and updates that undo themselves if you are locked out</li>
-<li><b>Apps that already run</b> can be brought in, and handed back with one click</li>
-<li><b>Mac, Windows and Linux installers</b> for Electron apps, through GitHub Actions</li>
-</ul></div>
-<div><h3>{{state lab}}</h3><ul class="ticks lab">
-<li><b>AWS containers with a public address</b> or with Amazon's own database</li>
-<li><b>Kubernetes on EKS</b>, CloudFront and load balancers</li>
-<li><b>Jenkins</b> that delivers new commits to AWS</li>
-<li><b>Google Cloud Run</b> and <b>Azure Container Apps</b></li>
-<li><b>Your own domain with HTTPS</b></li>
-<li><b>Messages</b> to Slack, Discord, Teams and ntfy</li>
-<li><b>Budget alerts</b> and AWS's own cost count</li>
-</ul><h3>{{state next}}</h3><ul class="ticks next">
-<li><b>Signed installers</b> for Mac and Windows</li>
-<li><b>Several servers</b> behind one load balancer</li>
-</ul></div>
-</div>
-<p><a class="more" href="docs/roadmap.html">See the full list with the evidence</a></p>
+<p><a class="more" href="docs/architecture.html">Explore the architecture</a></p>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap">
-<h2>Stacks that were released for real</h2>
-<p class="sub">Drydock reads the project and writes the build recipe. A Dockerfile of your own works too.</p>
-<ul class="marks">{{marks nodejs=Node.js,python=Python,java=Java Spring,dotnetcore=.NET,php=PHP,ruby=Ruby on Rails,go=Go,rust=Rust,elixir=Elixir,docker=Your Dockerfile}}</ul>
-<h3 class="gap">Tools that were installed and used from the chat</h3>
-<ul class="marks small">{{marks kubernetes=Kubernetes (k3s),helm=Helm,argocd=Argo CD,terraform=Terraform,ansible=Ansible,pulumi=Pulumi,packer=Packer,prometheus=Prometheus,grafana=Grafana,grafanaloki=Loki,opentelemetry=OpenTelemetry,podman=Podman}}</ul>
-<p><a class="more" href="docs/stacks.html">All stacks, databases and tools</a></p>
+<h2>What’s ready to try?</h2>
+<p class="sub">The roadmap separates features tested on real infrastructure from those tested with simulated services.</p>
+<div class="two">
+<div><h3>{{state works}}</h3><ul class="ticks">
+<li><b>Linux deployments</b> with health checks, backups, and rollback</li>
+<li><b>GitHub integration</b> with automatic releases and pull request previews</li>
+<li><b>Database backups and restores</b> for PostgreSQL, MySQL, and MongoDB</li>
+<li><b>AWS deployments</b> to a small server, Lambda, a static website, or private Fargate containers</li>
+</ul></div>
+<div><h3>{{state lab}}</h3><ul class="ticks lab">
+<li><b>AWS</b> load balancers, public containers, EKS, and CloudFront</li>
+<li><b>Google Cloud Run</b> and <b>Azure Container Apps</b></li>
+<li><b>Custom domains</b> with HTTPS</li>
+<li><b>Notifications</b> for Slack, Discord, Teams, and ntfy</li>
+</ul></div>
+</div>
+<p><a class="more" href="docs/roadmap.html">See the full roadmap and test results</a></p>
 </div>
 </section>
 
 <section class="band deep">
 <div class="wrap split">
 <div>
-<h2>Built so that a mistake stays small</h2>
+<h2>You decide what runs</h2>
 <dl class="facts">
 <div><dt>Secrets stay out of the chat</dt><dd>You enter them in a private form. They go to your server or to AWS, never to the model, the project or a log.</dd></div>
-<div><dt>Approval covers exact bytes</dt><dd>If the script or the machine changes after you read it, Drydock asks again.</dd></div>
-<div><dt>Loss needs a typed name</dt><dd>A script that can destroy something runs only after you type the name of the machine.</dd></div>
+<div><dt>Approvals apply to one script and one machine</dt><dd>If the script or the machine changes after you read it, Drydock asks again.</dd></div>
+<div><dt>Destructive changes need confirmation</dt><dd>Before a script can delete data, you have to type the machine’s name.</dd></div>
 <div><dt>The record shows tampering</dt><dd>Each approval, command and result carries the fingerprint of the entry before it.</dd></div>
 </dl>
 <p><a class="more" href="docs/security.html">Read about secrets and models</a></p>
@@ -117,18 +106,22 @@
 </div>
 </section>
 
-<section class="band start">
+<section class="band start" id="download">
 <div class="wrap">
-<h2>Try it</h2>
+<h2>Download Drydock</h2>
+<p class="sub">Released {{date}}. {{#preview}}<strong>This preview is for testing only.</strong> {{/preview}}These installers are unsigned. <a href="docs/install.html#mac-and-windows">Verify your download</a> before installing.</p>
 <div class="get">
-<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-arm64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac, Apple chip</b><span>DMG, {{mac}}</span></a>
-<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-x64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac, Intel chip</b><span>DMG, {{intel}}</span></a>
-<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-win-x64-{{version}}.exe"><img src="assets/marks/windows11.svg" width="34" height="34" alt=""><b>Windows, 64-bit</b><span>EXE, {{windows}}</span></a>
+<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-arm64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac · Apple silicon</b><span>DMG · {{mac}}</span></a>
+<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-mac-x64-{{version}}.dmg"><img src="assets/marks/apple.svg" width="34" height="34" alt=""><b>Mac · Intel</b><span>DMG · {{intel}}</span></a>
+<a href="{{repo}}/releases/download/desktop-v{{version}}/Drydock-win-x64-{{version}}.exe"><img src="assets/marks/windows11.svg" width="34" height="34" alt=""><b>Windows · x64</b><span>EXE · {{windows}}</span></a>
 </div>
-<p class="sub">{{version}} is from {{date}}. {{#preview}}It is a preview. {{/preview}}The installers are not signed yet, so your system may warn you. <a href="docs/releases.html">See what changed</a>, then <a href="docs/install.html">check your download and install it</a>. To run it from source you need Go 1.25:</p>
+<p class="release-links"><a href="docs/releases.html#v{{version}}">What’s new in v{{version}}{{#preview}} Preview{{/preview}}</a> <a href="{{repo}}/releases/download/desktop-v{{version}}/SHA256SUMS.txt">SHA256SUMS.txt</a> <a href="docs/limits.html">Known limits</a></p>
+<details><summary>Run from source with Go 1.25 or later</summary>
 <div class="code"><button type="button" class="copy">Copy</button><pre tabindex="0"><code>git clone {{repo}}.git
 cd drydock
 go run ./cmd/drydock serve</code></pre></div>
+<p>Open <code>http://127.0.0.1:8765</code> in your browser. See the <a href="docs/install.html#from-source">build instructions</a> for the desktop app.</p>
+</details>
 </div>
 </section>
 </main>
