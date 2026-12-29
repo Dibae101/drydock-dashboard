@@ -1,5 +1,17 @@
 [
  {
+  "version": "0.3.2",
+  "date": "2026-12-29",
+  "preview": true,
+  "files": {
+   "mac": 133007307,
+   "intel": 137699512,
+   "windows": 136829504,
+   "sums": 464
+  },
+  "notes": "## A clearer workspace for your projects\n\n- Start from a Git repository, import a folder or ZIP, connect a server, or choose a cloud provider directly from the welcome screen.\n- Switch projects from the top bar. Use the **+** beside the project name to create a new one.\n- Expand individual workflow steps in the sidebar, or choose **View full workflow** to see the roadmap. The heading and close button stay visible as you scroll. Return to **Chat** to pick up your conversation.\n- Choose an AI model, change approval mode, or attach files next to the message box.\n- Review the project, destination and environment before approving a change. Local website previews show their 20-minute limit and have a **Stop preview** button.\n- Open the version menu in the bottom bar to check for updates.\n\n## Installation\n\nChoose the Mac arm64 package for Apple silicon, the Mac x64 package for Intel, or the Windows x64 installer. The packages are unsigned and unnotarized. Verify the download against `SHA256SUMS.txt` and install it manually.\n\nThis is a desktop preview. Avoid using it for production systems. The [0.3.0 preview limitations](https://github.com/Dibae101/drydock/releases/tag/desktop-v0.3.0) still apply."
+ },
+ {
   "version": "0.3.0",
   "date": "2026-12-27",
   "preview": true,
