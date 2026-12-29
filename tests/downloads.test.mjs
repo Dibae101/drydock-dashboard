@@ -42,8 +42,8 @@ test('stream the installer with an attachment filename and no upstream cookies o
    assert.equal(options.headers.Authorization,undefined);assert.equal(options.headers.cookie,undefined);
    return new Response(body,{headers:{'content-length':size,'Set-Cookie':'upstream','location':'https://example.org'}});
   };
-  for(const path of [url(version,k),origin+'/latest/'+k,'https://downloads.godrydock.com/latest/'+k,
-    'https://downloads.godrydock.com/v'+version+'/'+names(version)[k]]){
+  for(const path of [url(version,k),origin+'/latest/'+k,'https://godrydock.com/downloads/latest/'+k,
+    'https://godrydock.com/downloads/v'+version+'/'+names(version)[k]]){
    const result=await download(new Request(path,{headers:{cookie:'secret',Authorization:'secret'}}),history,send);
    assert.equal(result.status,200);assert.equal(result.headers.get('location'),null);
    assert.equal(result.headers.get('set-cookie'),null);

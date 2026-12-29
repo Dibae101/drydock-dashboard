@@ -1,5 +1,5 @@
-// Public download contract. Keep the matching copy in the desktop repo in sync.
-export const origin='https://godrydock.com/downloads';
+// Keep version, filename and checksum rules aligned with the desktop publisher.
+export const origin='https://downloads.godrydock.com';
 export const platforms=['mac','intel','windows'];
 export const validVersion=v=>typeof v==='string' && /^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/.test(v);
 export function compare(a,b){

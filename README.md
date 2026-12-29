@@ -35,7 +35,7 @@ Each documentation page starts with its title, group, order and summary. `[[work
 
 ## Publish it with Cloudflare
 
-In the Cloudflare dashboard open **Workers & Pages**, then **Create application**, and import this repository. Keep the name `drydock-dashboard` and the deploy command `npx wrangler deploy`, and leave the build command empty. `wrangler.jsonc` tells Cloudflare the rest.
+In the Cloudflare dashboard open **Workers & Pages** and select **drydock-dashboard → Settings → Build**. Connect `Dibae101/drydock-dashboard` on branch `main` with automatic production builds enabled. Set the build command to `node build.mjs` and the deploy command to `npx wrangler deploy`. Keep the root at the repository root.
 
 Cloudflare Workers Builds publishes each push to `main`. The Worker serves the static site and streams verified public release assets under `/downloads/`. A static-only server can preview the pages, but the download handler needs Workers. Use `npx wrangler dev` to exercise it locally.
 
@@ -50,13 +50,13 @@ Stable URLs for sharing always select the latest verified release, including pre
 
 | File | URL |
 | --- | --- |
-| Windows x64 | https://godrydock.com/downloads/latest/windows |
-| Mac Apple silicon | https://godrydock.com/downloads/latest/mac |
-| Mac Intel | https://godrydock.com/downloads/latest/intel |
-| SHA-256 checksums | https://godrydock.com/downloads/latest/sums |
-| Release metadata | https://godrydock.com/downloads/latest.json |
+| Windows x64 | https://downloads.godrydock.com/latest/windows |
+| Mac Apple silicon | https://downloads.godrydock.com/latest/mac |
+| Mac Intel | https://downloads.godrydock.com/latest/intel |
+| SHA-256 checksums | https://downloads.godrydock.com/latest/sums |
+| Release metadata | https://downloads.godrydock.com/latest.json |
 
-The same Worker also supports `https://downloads.godrydock.com/latest/windows` and the other paths without the `/downloads` prefix once the downloads hostname is connected in **Settings → Domains & Routes → Add → Custom Domain**. Cloudflare provisions the DNS record. No storage bucket or second Worker is required.
+Connect both `godrydock.com` and `downloads.godrydock.com` under **Settings → Domains & Routes → Add → Custom Domain**. The same Worker supports `https://godrydock.com/downloads/latest/windows` and the other paths under `/downloads` on the main site. Cloudflare provisions the DNS records. No storage bucket or second Worker is required.
 
 The site links to versioned paths to keep installers and hashes together. The Worker follows GitHub redirects internally, forwards range requests and never passes browser credentials upstream. Installer names and hashes are restricted to the checked-in list. Keep the download contract in `installers.mjs` aligned with `scripts/installers.mjs` in the desktop repo.
 
