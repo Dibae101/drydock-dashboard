@@ -1,5 +1,22 @@
 [
  {
+  "version": "0.3.3",
+  "date": "2026-12-31",
+  "preview": true,
+  "files": {
+   "mac": 133031424,
+   "intel": 137732867,
+   "windows": 135891521,
+   "sums": 278
+  },
+  "sha256": {
+   "mac": "24e59178d563a2d6e96b857b0184ef8741b0811d9c512c5b71568f4ec0602e33",
+   "intel": "6bd24b29de71bf90523396f0ed40420ddb821d697603b26201c3074c1a47d899",
+   "windows": "d4e66e16f595846fe2f2745fb6e49d068570f4539da0ef5aa00b5f806b6b4feb"
+  },
+  "notes": ""
+ },
+ {
   "version": "0.3.2",
   "date": "2026-12-29",
   "preview": true,
